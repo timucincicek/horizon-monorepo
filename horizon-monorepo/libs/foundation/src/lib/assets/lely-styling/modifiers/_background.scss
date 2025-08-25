@@ -1,0 +1,189 @@
+@use '../abstracts/variables/' as *;
+
+// TODO: generate this and the other color modifier file
+// straight from token library instead.
+
+// Red
+.bg-red-100 {background-color: $color-red-99;}
+.bg-red-99 {background-color: $color-red-99;}
+.bg-red-90 {background-color: $color-red-90;}
+.bg-red-80 {background-color: $color-red-80;}
+.bg-red-70 {background-color: $color-red-70;}
+.bg-red-60 {background-color: $color-red-60;}
+.bg-red-50 {background-color: $color-red-50;}
+.bg-red-40 {background-color: $color-red-40;}
+.bg-red-30 {background-color: $color-red-30;}
+.bg-red-20 {background-color: $color-red-20;}
+.bg-red-10 {background-color: $color-red-10;}
+
+// Orange
+.bg-orange-100 {background-color: $color-orange-99;}
+.bg-orange-99 {background-color: $color-orange-99;}
+.bg-orange-90 {background-color: $color-orange-90;}
+.bg-orange-80 {background-color: $color-orange-80;}
+.bg-orange-70 {background-color: $color-orange-70;}
+.bg-orange-60 {background-color: $color-orange-60;}
+.bg-orange-50 {background-color: $color-orange-50;}
+.bg-orange-40 {background-color: $color-orange-40;}
+.bg-orange-30 {background-color: $color-orange-30;}
+.bg-orange-20 {background-color: $color-orange-20;}
+.bg-orange-10 {background-color: $color-orange-10;}
+
+// Yellow
+.bg-yellow-100 {background-color: $color-yellow-99;}
+.bg-yellow-99 {background-color: $color-yellow-99;}
+.bg-yellow-90 {background-color: $color-yellow-90;}
+.bg-yellow-80 {background-color: $color-yellow-80;}
+.bg-yellow-70 {background-color: $color-yellow-70;}
+.bg-yellow-60 {background-color: $color-yellow-60;}
+.bg-yellow-50 {background-color: $color-yellow-50;}
+.bg-yellow-40 {background-color: $color-yellow-40;}
+.bg-yellow-30 {background-color: $color-yellow-30;}
+.bg-yellow-20 {background-color: $color-yellow-20;}
+.bg-yellow-10 {background-color: $color-yellow-10;}
+
+// Green
+.bg-green-100 {background-color: $color-green-99;}
+.bg-green-99 {background-color: $color-green-99;}
+.bg-green-90 {background-color: $color-green-90;}
+.bg-green-80 {background-color: $color-green-80;}
+.bg-green-70 {background-color: $color-green-70;}
+.bg-green-60 {background-color: $color-green-60;}
+.bg-green-50 {background-color: $color-green-50;}
+.bg-green-40 {background-color: $color-green-40;}
+.bg-green-30 {background-color: $color-green-30;}
+.bg-green-20 {background-color: $color-green-20;}
+.bg-green-10 {background-color: $color-green-10;}
+
+// Teal
+.bg-teal-100 {background-color: $color-teal-99;}
+.bg-teal-99 {background-color: $color-teal-99;}
+.bg-teal-90 {background-color: $color-teal-90;}
+.bg-teal-80 {background-color: $color-teal-80;}
+.bg-teal-70 {background-color: $color-teal-70;}
+.bg-teal-60 {background-color: $color-teal-60;}
+.bg-teal-50 {background-color: $color-teal-50;}
+.bg-teal-40 {background-color: $color-teal-40;}
+.bg-teal-30 {background-color: $color-teal-30;}
+.bg-teal-20 {background-color: $color-teal-20;}
+.bg-teal-10 {background-color: $color-teal-10;}
+
+// Cyan
+.bg-cyan-100 {background-color: $color-cyan-99;}
+.bg-cyan-99 {background-color: $color-cyan-99;}
+.bg-cyan-90 {background-color: $color-cyan-90;}
+.bg-cyan-80 {background-color: $color-cyan-80;}
+.bg-cyan-70 {background-color: $color-cyan-70;}
+.bg-cyan-60 {background-color: $color-cyan-60;}
+.bg-cyan-50 {background-color: $color-cyan-50;}
+.bg-cyan-40 {background-color: $color-cyan-40;}
+.bg-cyan-30 {background-color: $color-cyan-30;}
+.bg-cyan-20 {background-color: $color-cyan-20;}
+.bg-cyan-10 {background-color: $color-cyan-10;}
+
+// Purple
+.bg-purple-100 {background-color: $color-purple-99;}
+.bg-purple-99 {background-color: $color-purple-99;}
+.bg-purple-90 {background-color: $color-purple-90;}
+.bg-purple-80 {background-color: $color-purple-80;}
+.bg-purple-70 {background-color: $color-purple-70;}
+.bg-purple-60 {background-color: $color-purple-60;}
+.bg-purple-50 {background-color: $color-purple-50;}
+.bg-purple-40 {background-color: $color-purple-40;}
+.bg-purple-30 {background-color: $color-purple-30;}
+.bg-purple-20 {background-color: $color-purple-20;}
+.bg-purple-10 {background-color: $color-purple-10;}
+
+// Magenta
+.bg-magenta-100 {background-color: $color-magenta-99;}
+.bg-magenta-99 {background-color: $color-magenta-99;}
+.bg-magenta-90 {background-color: $color-magenta-90;}
+.bg-magenta-80 {background-color: $color-magenta-80;}
+.bg-magenta-70 {background-color: $color-magenta-70;}
+.bg-magenta-60 {background-color: $color-magenta-60;}
+.bg-magenta-50 {background-color: $color-magenta-50;}
+.bg-magenta-40 {background-color: $color-magenta-40;}
+.bg-magenta-30 {background-color: $color-magenta-30;}
+.bg-magenta-20 {background-color: $color-magenta-20;}
+.bg-magenta-10 {background-color: $color-magenta-10;}
+
+// Neutral
+.bg-neutral-100 {background-color: $color-neutral-99;}
+.bg-neutral-99 {background-color: $color-neutral-99;}
+.bg-neutral-90 {background-color: $color-neutral-90;}
+.bg-neutral-80 {background-color: $color-neutral-80;}
+.bg-neutral-70 {background-color: $color-neutral-70;}
+.bg-neutral-60 {background-color: $color-neutral-60;}
+.bg-neutral-50 {background-color: $color-neutral-50;}
+.bg-neutral-40 {background-color: $color-neutral-40;}
+.bg-neutral-30 {background-color: $color-neutral-30;}
+.bg-neutral-20 {background-color: $color-neutral-20;}
+.bg-neutral-10 {background-color: $color-neutral-10;}
+
+// White
+.bg-white {background-color:$color-white-100;}
+.bg-white-ondark {background-color:$color-neutral-90;}  
+
+// Black
+.bg-black {background-color:$color-black-100;}
+
+// Status/labels/indicators
+.bg-success {background-color:$color-success-50;}
+.bg-warning {background-color:$color-orange-60;}
+.bg-error  {background-color:$color-error-50;}
+
+// Theming & specifics
+.bg-app{background-color:$color-neutral-99;}
+.bg-page{background-color:$color-neutral-99;}
+.bg-content{background-color:$color-white-100;}
+.bg-danger {color:$color-error-50;}
+
+// Inherited BG classes from _base
+.bg{
+    // &-primary{
+    //   background-color:$brand-primary!important;
+    // }
+    // &-primary-dark{
+    //   background-color:$brand-primary-dark!important;
+    // }
+    // &-gray{
+    //   background-color:$color-gray!important;
+    // }
+    // &-dairy-darker{
+    //   background-color:$color-dairy-darker!important;
+    // }
+    // &-dairy{
+    //   background-color:$color-dairy!important;
+    // }
+    // &-dairy-light{
+    //   background-color:$color-dairy-light!important;
+    // }
+    // &-dairy-lighter{
+    //   background-color:$color-dairy-lighter!important;
+    // }
+    // &-white{
+    //   background-color:$color-white!important;
+    // }
+    // &-green{
+    //   background-color:$brand-success!important;
+    // }
+    // &-orange{
+    //   background-color:$brand-warning!important;
+    // }
+    // &-critical{
+    //   background-color:$brand-danger!important;
+    // }
+    // &-red-signal{
+    //   background-color:$brand-danger!important;
+    // }
+    // &-yellow{
+    //   background-color:$brand-info!important;
+    // }
+    // typo: -transparent: TODO refactor
+    &-transparant{
+      background-color:transparent!important;
+    }
+    &-inherit{  
+      background-color:inherit!important;
+    }
+  }

@@ -1,0 +1,131 @@
+@use '../abstracts/' as *;
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-family-ubuntu;
+  font-weight: $font-weight-light;
+}
+
+h1 {
+  @include text-size(4xl);
+
+  @include media-breakpoint-up(md) {
+    @include text-size(5xl);
+  }
+
+  @include media-breakpoint-up(lg) {
+    @include text-size(6xl);
+  }
+}
+
+h2 {
+  @include text-size(3xl);
+
+  @include media-breakpoint-up(md) {
+    @include text-size(4xl);
+  }
+
+  @include media-breakpoint-up(lg) {
+    @include text-size(5xl);
+  }
+}
+
+h3 {
+  @include text-size(2xl);
+
+  @include media-breakpoint-up(md) {
+    @include text-size(3xl);
+  }
+
+  @include media-breakpoint-up(lg) {
+    @include text-size(4xl);
+  }
+}
+
+h4 {
+  @include text-size(xl);
+
+  @include media-breakpoint-up(md) {
+    @include text-size(2xl);
+  }
+
+  @include media-breakpoint-up(lg) {
+    @include text-size(3xl);
+  }
+}
+
+h5 {
+  @include text-size(lg);
+
+  @include media-breakpoint-up(md) {
+    @include text-size(xl);
+  }
+
+  @include media-breakpoint-up(lg) {
+    @include text-size(2xl);
+  }
+}
+
+h6 {
+  @include text-size(base);
+
+  @include media-breakpoint-up(md) {
+    @include text-size(lg);
+  }
+
+  @include media-breakpoint-up(lg) {
+    @include text-size(xl);
+  }
+}
+
+.heading {
+  @include text-size(md);
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin-bottom: 0; //remove extra margin when in .heading
+  }
+}
+
+p {
+  @include text-size(base);
+  font-family: $font-family-ubuntu;
+  font-weight: $font-weight-regular;
+  margin: 0;
+
+  &.bold,
+  strong,
+  b {
+    font-weight: $font-weight-bold;
+  }
+}
+
+.h1 {
+  @extend h1;
+}
+
+.h2 {
+  @extend h2;
+}
+
+.h3 {
+  @extend h3;
+}
+
+.h4 {
+  @extend h4;
+  margin-bottom: 0;
+}
+
+.h5 {
+  @extend h5;
+  margin-bottom: 0;
+}
+
+.h6 {
+  @extend h6;
+  margin-bottom: 0;
+}

@@ -1,0 +1,5 @@
+<a class="sidebar-link" [routerLink]="routerLink">
+  @if (leadingIcon) { <i class="lely-icon-{{leadingIcon}} lely-icon--small"></i> }
+  @if (!hideLabel) {<span class="sidebar-link--label">{{label}}</span> }
+  @if (trailingIcon) { <i class="lely-icon-{{trailingIcon}} lely-icon--small"></i> }
+</a>

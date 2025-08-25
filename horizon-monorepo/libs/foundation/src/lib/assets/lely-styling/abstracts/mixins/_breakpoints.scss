@@ -1,0 +1,78 @@
+@use '../variables/layout' as layout;
+@use '../functions/breakpoints' as *;
+
+@mixin media-breakpoint-down($-key, $-breakpoints: layout.$grid-breakpoints) {
+    $-px: get-breakpoint-max($-key, $-breakpoints);
+    @if $-px {
+        @media (max-width: $-px) {
+            @content;
+        }
+    } @else {
+        @content;
+    }
+}
+
+@mixin media-breakpoint-up($-key, $-breakpoints: layout.$grid-breakpoints) {
+    $-px: get-breakpoint-min($-key, $-breakpoints);
+    @if $-px {
+        @media (min-width: $-px) {
+            @content;
+        }
+    } @else {
+        @content;
+    }
+}
+
+@mixin media-breakpoint-between($-lower, $-upper, $-breakpoints: layout.$grid-breakpoints) {
+    $-min: get-breakpoint-min($-lower);
+    $-max: get-breakpoint-max($-upper);
+
+    @if $-min != null and $-max != null {
+        @media (min-width: $-min) and (max-width: $-max) {
+            @content;
+        }
+    } @else if $-max == null {
+        @include media-breakpoint-up($-lower, $-breakpoints) {
+            @content;
+        }
+    } @else if $-min == null {
+        @include media-breakpoint-down($-upper, $-breakpoints) {
+            @content;
+        }
+    }
+}
+
+
+// prints the scss nested inside this mixin, and then repeats it for
+// each defined media breakpoint, creating a &-<breakpoint> {
+// subclass. i.e.:
+//
+// .padding {
+//     @include generate-for-each-media {
+//          &--0 {
+//              padding: 0;
+//          }      
+//     }
+// }
+//
+// 
+// outputs:
+//    .padding--0
+//    .padding-sm--0
+//    .padding-md--0
+//    ..
+//
+@mixin generate-for-each-media {
+   
+    @content;
+
+    @each $-key, $-value in layout.$grid-breakpoints {
+        @if $-value != 0 {
+            @include media-breakpoint-up($-key) {
+                &-#{$-key} {
+                    @content;
+                }
+            }
+        }
+    }
+}

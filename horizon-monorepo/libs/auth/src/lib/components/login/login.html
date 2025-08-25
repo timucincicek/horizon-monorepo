@@ -1,0 +1,40 @@
+<div class="loginpage">
+  <img src="assets/lely/lely-gideon-bg.jpg" class="loginpage__background">
+  <div class="loginpage__content">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-10">
+          <div class="loginpage__logo"></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-10">
+          <div class="loginpage__title-holder">
+            <h2 class="loginpage__title font-weight-normal">Welcome to Horizon</h2>
+            <h2 class="loginpage__title font-weight-light">log in here</h2>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-10">
+          <div>
+            <form [formGroup]="loginForm">
+              <div class="form-group">
+                <lely-input formControlName="licensekey" [label]="'License key'"
+                  [placeholder]="'Please enter your License Key'" />
+              </div>
+              <div class="form-group">
+                <lely-input formControlName="username" [label]="'Username'"
+                  [placeholder]="'Please enter your Username'" />
+              </div>
+              <div class="form-group">
+                <lely-password formControlName="password" [placeholder]="'Please enter your Password'" />
+              </div>
+              <lely-button label="Sign in" [fullWidth]="true" [isInverted]="true" variant="primary" (click)="submit()" />
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

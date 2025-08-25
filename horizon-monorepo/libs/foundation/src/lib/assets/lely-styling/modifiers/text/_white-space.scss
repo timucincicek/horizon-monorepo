@@ -1,0 +1,28 @@
+$-properties: (
+    normal, nowrap, pre, pre-line, break-spaces, inherit, unset
+);
+
+// Generates .white-space classes for css's white-space properties
+// i.e: .white-space--pre-line - which enables the browser to actually render
+// tabs and newlines ( \t \r \n )
+
+.white-space {
+    @each $-prop in $-properties {
+        &--#{$-prop} {
+            white-space: $-prop;
+        }
+    }
+}
+
+// Additionally, for the two most used cases, aliases:
+//      .no-wrap
+//      .pre-line
+//
+// (Because memorizing '.white-space--pre-line' isn't the easiest of names)
+.no-wrap {
+    white-space: nowrap;
+}
+
+.pre-line {
+    white-space: pre-line;
+}

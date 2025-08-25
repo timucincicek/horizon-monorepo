@@ -1,0 +1,22 @@
+@use '../../abstracts/' as *;
+
+// BODY TEXT SCALING
+// . 
+// sets or overrides font-size & line-height, named & scaled to
+// the tokens defined by the UX team (Typography page designs, Figma)
+
+// for example, the 'LG' variant of body text has: 
+//      font-size:   18px
+//      line-height: 24px
+
+// where 'LG' is both the name of the defined token, resulting into class:
+//      .text-size--lg
+
+
+.text-size {
+    @each $-name, $-token-values in $body-text-tokens {
+        &--#{$-name} {
+            @include text-size($-name);
+        }
+    }
+}

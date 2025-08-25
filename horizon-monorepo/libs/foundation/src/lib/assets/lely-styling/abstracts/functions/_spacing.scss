@@ -1,0 +1,33 @@
+@use "@lely/tokens/dist/spacing" as token;
+@use "../variables/spacing" as sp;
+@use "sass:map";
+@use "sass:list";
+
+// Functions: Spacing
+// The spacing function returns a tokenized value from Spacing, such as MD being equal to 12px,
+// but instead on a number basis - such as spacing(3) returning 12px, more in the style
+// of the older spacing function on Foundation, and general practices used by other
+// libraries such as Bootstrap and Bulma.
+
+
+
+// Return spacing on NUMBER INDEX, used for example in Loops creating the spacing classes.
+@function spacing($num) {
+
+    // Return 0 as 0, not 0px. (SASS list indexes may not be 0, they start at 1)
+    @if $num == 0 {
+        @return 0;
+
+    } @else {
+        // Make a list (array) of all values in the spacing map
+        $-values: map.values(sp.$spacing-map);
+
+        // (Get By Index) grab nth value from list
+        @return list.nth($-values, $num);
+    }
+}
+
+// Return spacing based on the token name, from unsorted/filtered list.
+@function token-spacing($-key) {
+    @return map.get(token.$spacing, $-key);
+}

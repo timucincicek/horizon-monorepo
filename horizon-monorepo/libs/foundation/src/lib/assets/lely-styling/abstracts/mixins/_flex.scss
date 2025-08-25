@@ -1,0 +1,97 @@
+@use '../variables/layout' as layout;
+
+// print classes for '0' + the amount of flex-columns defined
+// in abstracts/variables/layout.
+// 
+// additionally, an "-auto" for flex: auto; will be added.
+// 
+// i.e:
+// .flex-col--0
+// .flex-col--1
+// ..
+// .flex-col--12
+// .flex-col--auto
+// 
+// Mixin is to be used nested inside classes to append the -0, -1, -2..
+
+@mixin flex-column-classes {
+    &-auto {
+        flex: auto;
+    }
+
+    @for $-i from 0 through layout.$flex-columns {
+        &-#{$-i} {
+            flex: $-i;
+        }
+    }
+}
+
+// outputs:
+// &--direction -> 
+//              -> .flex--row, .flex--column, .flex--column-reverse..
+@mixin flex-direction-classes {
+    @each $-direction in layout.$flex-directions {
+        &--#{$-direction} {
+            flex-direction: $-direction;
+        }
+    }
+}
+
+// prints a set of classes for varying properties to modify flex boxes,
+// align/swap content, and more.
+// using a list of variables with both Name and Value defined in abstracts/variables/layout.
+// 
+// classes for the following flex modifiers will be generated:
+//      justify-content
+//      align-content
+//      align-items
+//      align-self
+//
+// because not every NAME and PROPERTY can apply to every flex modifier, some exceptions
+// are made below.
+
+$-cannot-flex-justify: stretch;
+$-cannot-flex-align: between;
+
+@mixin flex-layout-classes {
+
+    @each $-name,
+    $-flow in layout.$flex-layout-modifiers {
+
+        @if $-name  !=$-cannot-flex-justify {
+            &--justify-content-#{$-name} {
+                justify-content: $-flow;
+            }
+
+            &--justify-self-#{$-name} {
+                justify-self: $-flow;
+            }
+        }
+
+        @if $-name  !=$-cannot-flex-align {
+            &--align-content-#{$-name} {
+                align-content: $-flow;
+            }
+
+            &--align-items-#{$-name} {
+                align-items: $-flow;
+            }
+
+            &--align-self-#{$-name} {
+                align-self: $-flow;
+            }
+        }
+    }
+
+}
+
+// classes for flex-wrap
+// (wrap, nowrap, wrap-reverse, as defined in abstracts/variables/layout)
+@mixin flex-wrap-classes {
+    @each $-type in layout.$flex-wrap-modifiers {
+        &-wrap--#{$-type} {
+            flex-wrap: $-type;
+        }
+    }
+}
+

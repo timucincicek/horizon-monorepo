@@ -1,0 +1,69 @@
+@use "../abstracts/" as *;
+
+.container {
+    margin: 0 auto;
+
+    @include grid-container-properties(xs);
+
+
+    @include media-breakpoint-up(sm) {
+        @include grid-container-properties(sm);
+    }
+
+    @include media-breakpoint-up(md) {
+        @include grid-container-properties(md);
+    }
+
+    @include media-breakpoint-up(lg) {
+        @include grid-container-properties(lg);
+    }
+
+    @include media-breakpoint-up(xl) {
+        @include grid-container-properties(xl);
+    }
+
+
+    &--full {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    &--full-height {
+      height: 100%;
+      min-height: 100%;
+    }
+}
+
+// TODO 01-05-2024 - Last changed 19 months ago as of writing this comment:
+// Is this class still needed? Check CU/AMF for reference
+.main {
+  position: relative;
+  margin: 0;
+  min-height: calc(100vh - 172px);
+  $zindex-main:1;
+  @include media-breakpoint-up(sm) {
+    min-height: calc(100vh - 106px);
+  }
+
+  &__block {
+    margin-top: 20px;
+    margin-bottom: 20px;
+
+    @include media-breakpoint-up(md) {
+      display: inline-block;
+      width: 100%;
+      background: var(--theme-background-light);
+      box-shadow: $box-shadow-md;
+      margin-top: 0;
+      padding: spacing(5);
+    }
+  }
+
+  &__inner-block {
+    @include media-breakpoint-up(md) {
+      background: var(--theme-body-background);
+      padding: spacing(5);
+    }
+  }
+
+}

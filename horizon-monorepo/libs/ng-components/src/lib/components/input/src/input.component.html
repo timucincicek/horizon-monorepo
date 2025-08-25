@@ -1,0 +1,28 @@
+<div
+  class="form__control form__control--empty"
+  [ngClass]="{ 
+    'form__control--invalid': isInvalid,
+    'form__control--empty': !value 
+    }"
+>
+  <div class="form__control-top">
+    <label for="lelyInput">{{ label }}</label>
+    <input
+      id="lelyInput"
+      autocapitalize="off"
+      autocomplete="off"
+      autocorrect="off"
+      [placeholder]="placeholder"
+      [disabled]="isDisabled"
+      type="text"
+      [value]="value"
+      (input)="handleInput($event)"
+      (blur)="handleBlur()"
+    />
+  </div>
+  @if(isHelperTextVisible){
+    <div class="form__control-bottom">
+      <p class="form__helper">Optional helper text</p>
+    </div>
+  }
+</div>

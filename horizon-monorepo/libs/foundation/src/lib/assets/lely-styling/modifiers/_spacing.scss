@@ -1,0 +1,158 @@
+@use '../abstracts/' as *;
+@use "sass:list";
+
+// _spacings.scss
+//
+// in this file we generate css classes for overriding margin/paddings in every direction,
+// including variants for different media-query/devices
+// .
+// example output classes include:
+//      .margin-top--4      (setting margin-top to 4 * base px amount, which initially is 8px*4)
+//      .margin--0          (setting margin: 0, all directions)
+//      .margin-x--auto     (margin-left: auto, margin-right: auto)
+//      .padding-md-top--0  (sets padding top for tablet sized screens and above)
+
+// .
+
+// $-id classes: values to match if/else with, instead of magic numbers/strings.
+$-id-horizontal: x;
+$-id-vertical: y;
+$-id-margin: margin;
+
+// .
+
+// directions defined here; mixin below iterates over these to
+// create classes for every direction + screen-size, with the following exception:
+// "auto"
+// auto can only apply to margins, and are added separately below.
+
+$-directions: (
+    top,
+    right,
+    bottom,
+    left,
+    $-id-horizontal,
+    $-id-vertical
+);
+
+// mixin for generating the variant classes, to be used inside a class such as is done below for: 
+//  .margin  {
+//  .padding {
+// 
+// input:
+//      $-type (default: margin) - determines which property will be set (padding/margin)
+//      $-dir  (default: none) - which direction the classes & property will be.
+//              when $-dir matches the id's for horizontal/vertical, multiple properties
+//              are set instead.
+// output:
+//      a set of multiple classes (determined by the length of $spacing-map),
+//      for either a specific direction, or general.
+// .
+
+@mixin -generate-spacing-classes($-type: $-id-margin, $-dir: null) {
+    // suffix: a prefix/affix set if a Direction is set, for both
+    // class names & properties.
+    $-suffix: '';
+
+    @if ($-dir  !=null) {
+        $-suffix: '-#{$-dir}'; // for example, '-left' for 'margin-left'
+    }
+
+    @for $i from 0 through list.length($spacing-map) {
+
+        // horizontal
+        @if ($-dir ==$-id-horizontal) {
+            &#{$-suffix}--#{$i} {
+                #{$-type}-right: spacing($i);
+                #{$-type}-left: spacing($i);
+            }
+        }
+
+        // vertical
+        @else if $-dir ==$-id-vertical {
+            &#{$-suffix}--#{$i} {
+                #{$-type}-top: spacing($i);
+                #{$-type}-bottom: spacing($i);
+            }
+        }
+
+        @else {
+
+            // i.e.: margin-left--4 { margin-left: 32px; }
+            &#{$-suffix}--#{$i} {
+                #{$-type}#{$-suffix}: spacing($i);
+            }
+        }
+
+    }
+
+    // Exception case: if the $-type is MARGIN, we additionally create classes for: 
+    //      'margin: auto'
+    @if ($-type ==$-id-margin) {
+        @if ($-dir ==$-id-horizontal) {
+            &#{$-suffix}--auto {
+                margin-right: auto;
+                margin-left: auto;
+            }
+        }
+
+        @else if $-dir ==$-id-vertical {
+            &#{$-suffix}--auto {
+                margin-top: auto;
+                margin-bottom: auto;
+            }
+        }
+
+        @else {
+            &#{$-suffix}--auto {
+                // padding: auto doesn't exist, but margin-left: auto is very common
+                margin#{$-suffix}: auto;
+            }
+        }
+    }
+
+}
+
+// .margin - first run the general -generate mixin,
+//      again for @each direction
+//      and again for @each pre-set breakpoint.
+.margin {
+    @include generate-for-each-media {
+        @include -generate-spacing-classes(margin);
+    }
+    
+    @each $-direction in $-directions {
+        @include generate-for-each-media {
+            @include -generate-spacing-classes(margin, $-direction);
+        }
+    }
+}
+
+// Spacing modifier 2: paddings.
+//      Following the same structure as margins above.
+.padding {
+    @include generate-for-each-media {
+        @include -generate-spacing-classes(padding);
+    }
+
+    @each $-direction in $-directions {
+        @include generate-for-each-media {
+            @include -generate-spacing-classes(padding, $-direction);
+        }
+    }
+}
+
+// Gap modifiers: simpler than the previous entries,
+// 
+//      creates classes for 'gap' - an adaptive flex property for
+//      spacing inner elements apart, regardless of orientation.
+//      .
+//      examples: .gap--1, .gap--2, ... .gap--6
+//       (gap--2 = 2 times 'base' amount of pixels between elements, i.e. 8px)
+.gap {
+    @for $i from 0 through list.length($spacing-map) {
+        &--#{$i} {
+            gap: spacing($i);
+        }
+    }
+}

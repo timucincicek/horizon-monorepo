@@ -1,0 +1,15 @@
+@use "@lely/tokens/dist/spacing" as sp;
+@use "../functions/sort";
+@use "sass:map";
+
+// Create SORTED, ASCENDING version of the token Spacing (MAP),
+// To be used with numbers/indexes in functions such as 'Spacing()'.
+$spacing-map: sort.map-sort-by-value(sp.$spacing, "ASC");
+
+// EXCEPTION entries (such as 2xs: 2px) in the token/spacing that are filtered from
+// the Spacing-map.
+$ignored-spacing-keys: (2xs);
+
+@each $-key in $ignored-spacing-keys {
+    $spacing-map: map.remove($spacing-map, $-key);
+}

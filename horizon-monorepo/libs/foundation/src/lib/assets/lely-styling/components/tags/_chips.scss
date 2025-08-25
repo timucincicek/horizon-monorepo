@@ -1,0 +1,70 @@
+@use "../../abstracts/" as *;
+
+// Chip as two variants: DISMISSIBLE and SELECTABLE - a BUTTON and CHECKBOX
+.chip {
+    color: var(--theme-text-default);
+    background-color: var(--theme-background-secondary-default);
+    border: $border-width-base solid var(--theme-border-default);
+    border-radius: $border-radius-sm;
+    
+    display: inline-flex;
+    align-items: center;
+    gap: token-spacing(xs);
+    padding: token-spacing(xs);
+    padding-left: token-spacing(sm);
+    transition: $transition-mid;
+    height: 32px;
+
+    @include selector-lely-icon {
+        color: var(--theme-text-subtle);
+        height: 24px;
+    }
+
+    input[type="checkbox"] {
+        @include screen-reader-text;
+    }
+
+    &:hover {
+        background-color: var(--theme-background-secondary-hover);
+    }
+
+    &[disabled],
+    &:disabled,
+    &:has(:disabled),
+    &:has([disabled]) {
+        cursor: not-allowed;
+        opacity: $opacity-token-lg;
+        background-color: var(--theme-background-secondary-default);
+    }
+
+    &:has(input[type="checkbox"]) {
+        cursor: pointer;
+        padding-right: token-spacing(sm);
+
+        &:focus-visible,
+        &:has(:focus-visible) {
+            outline: $border-width-lg solid;
+            outline-color: var(--theme-border-focus);
+            outline-offset: $border-width-base;
+        }
+
+    }
+
+    &:has(input[type="checkbox"]:checked) {
+        border-color: transparent;
+        background: var(--theme-background-primary-default);
+        color: var(--theme-text-light);
+
+        &:hover {
+            background: var(--theme-background-primary-hover);
+        }
+
+        &[disabled],
+        &:disabled,
+        &:has(:disabled),
+        &:has([disabled]) {
+            background: var(--theme-background-primary-default);
+        }
+    }
+
+}

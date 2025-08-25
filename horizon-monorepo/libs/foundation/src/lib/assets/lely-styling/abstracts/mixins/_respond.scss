@@ -1,0 +1,16 @@
+@use "sass:map";
+@use "../variables/layout" as layout;
+
+/// Respond down to the given breakpoint key
+/// @param {String} $break one of: xs, sm, md, lg, xl
+@mixin respond($break) {
+  $size: map.get(layout.$grid-breakpoints, $break);
+
+  @if $size {
+    @media (max-width: $size) {
+      @content;
+    }
+  } @else {
+    @warn "respond: breakpoint `#{$break}` not found in $grid-breakpoints!";
+  }
+}

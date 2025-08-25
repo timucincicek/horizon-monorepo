@@ -1,0 +1,573 @@
+@use '../abstracts/' as *;
+
+// PRE-FIGMA TOKEN BUTTON (OLD) - STILL FULLY BASED ON BOOTSTRAP
+
+@mixin bootstrap-btn-base {
+  background-color: var(--theme-secbtn-background);
+  gap: 10px;
+    -moz-appearance: none;
+    -webkit-appearance: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 40px;
+    font-size: 14px;
+    font-weight: $font-weight-regular;
+    border: 0;
+    border-radius: $border-radius;
+    padding: 0 15px;
+    width: auto;
+    text-align: center;
+    margin: 0;
+    transition: $transition;
+    box-shadow: var(--theme-btn-shadow);
+    cursor: pointer;
+  
+    @include media-breakpoint-up(md) {
+      text-align: left;
+      width: auto;
+      height: 40px;
+    }
+  
+    &[disabled] {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+  
+    i[class^=lely-icon-]:before {
+      transition: $transition;
+    }
+  
+    svg,
+    img,
+    i[class^=lely-icon-] {
+      transition: $transition;
+      display: inline-block;
+  
+      &.lely-icon-caret-right {
+        // margin-left: 5px;
+        // margin-right: 0px;
+        font-size: 12px;
+      }
+  
+      &.lely-icon-caret-left {
+        font-size: 12px;
+      }
+    }
+  
+    span+i[class^=lely-icon-] {
+      margin-right: 0;
+    }
+}
+
+// bootstrap copy: close
+.close {
+  color: #000;
+  box-shadow: var(--theme-shadow);//0 1px 0 #fff;
+  float: right;
+  font-size: 1.5rem;
+  font-weight: $font-weight-bold;
+  line-height: 1;
+  opacity: .5;
+}
+
+a.btn {
+  text-decoration: none;
+}
+
+.btn,
+button {
+  @include bootstrap-btn-base;
+  
+
+  i[class^=lely-icon-]:before {
+    transition: $transition;
+  }
+
+  &.btn-link {
+    box-shadow: var(--theme-shadow); //0 0 0 $color-white-100;
+    color: $color-neutral-50;
+    text-decoration: underline;
+    background-color: transparent;
+
+    &:active,
+    &:focus,
+    &:not(:disabled):not(.disabled):active {
+      box-shadow: 0 0 0 var(--theme-secbtn-shadow-active) rgba($color-red-50, 0.2);
+      border: var(--theme-btn-border-px) solid var(--theme-btn-border-active);
+    }
+
+  }
+  &.btn-square, &.btn-back{
+    width:40px;
+    max-width:40px;
+    padding: 0;
+    text-align: center;
+    border: 1px solid $color-neutral-80;
+
+    &[disabled] {
+      opacity: 1;
+      border-color: $color-neutral-80;
+      background: $color-white-100;
+
+      i[class^=lely-icon-] {
+        color: $color-neutral-80;
+      }
+    }
+
+    &:active,
+    &:focus,
+    &:not(:disabled):not(.disabled):active {
+      box-shadow: var(--theme-secbtn-shadow-active);
+      border: 1px solid var(--theme-btn-border-active);
+    }
+
+    i[class^=lely-icon-],
+    .lely-icon-caret-left,
+    .lely-icon-caret-right {
+      @include font-size-token(base);
+      margin: 0;
+      transform: none;
+      display: flex;
+    }
+
+    @include media-breakpoint-up(md) {
+      &:hover {
+        background-color: $color-neutral-80;
+      }
+    }
+
+  }
+
+  &.btn-circle {
+    display: inline-flex;
+    justify-content: center;
+    align-content: center;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border-radius: 50%;
+    padding: 0;
+    border: 1px solid $color-neutral-80;
+
+    &:active,
+    &:focus,
+    &:not(:disabled):not(.disabled):active {
+      box-shadow: 0 0 0 var(--theme-secbtn-shadow-border);
+      border: 1px solid var(--theme-btn-border-active);
+    }
+
+    i[class^="lely-icon-"],
+    i[class*="lely-icon-"] {
+      @include font-size-token(base);
+      position: relative;
+      margin: auto;
+      display: contents;
+
+      // transform: none;
+    }
+
+    i[class^="lely-icon-check"],
+    i[class*="lely-icon-check"] {
+      top: 2px;
+    }
+
+    &:active,
+    &:focus {
+      background-color: $color-neutral-80;
+    }
+
+    @include media-breakpoint-up(md) {
+      &:hover {
+        background-color: $color-neutral-80;
+      }
+    }
+
+    &.btn-sm {
+      width: 20px;
+      height: 20px;
+      line-height: 20px;
+
+      i[class^="lely-icon-"],
+      i[class*="lely-icon-"] {
+        @include font-size-token(md);
+      }
+    }
+  }
+
+  &.btn-sort {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 14px;
+    line-height: 14px;
+    background: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+
+    &:before,
+    &:after {
+      content: '';
+      display: inline-block;
+      margin: 0;
+      border: none;
+      position: relative;
+      top: 0;
+      background-image: url("#{$assetPath}/svg/icon-caret.svg");
+      width: 7px;
+      height: 6px;
+      opacity: 0.4;
+      transition: $transition-in-fast;
+    }
+
+    &:before {
+      transform: rotate(-180deg);
+    }
+
+    &:after {
+      margin-top: 2px;
+    }
+
+    &.asc {
+      &:after {
+        opacity: 1;
+      }
+    }
+
+    &.desc {
+      &:before {
+        opacity: 1;
+      }
+    }
+  }
+
+  &.btn-primary {
+    background-color: var(--theme-cta-background-primary);
+    color: var(--theme-cta-text-primary);
+    text-decoration: none;
+
+    i[class^=lely-icon-], i[class^=lely-icon-]:before {
+      color: var(--theme-cta-text-primary);
+    }
+
+    &:active,
+    &:focus,
+    &:not(:disabled):not(.disabled):active {
+      background-color: var(--theme-cta-background-primary-active);
+      box-shadow: 0 0 0 var(--theme-prmbtn-shadow-active) rgba($color-red-50, 0.2);
+    }
+
+    &:hover {
+      background-color: var(--theme-cta-background-primary-hover);
+    }
+
+    &:disabled, &.disabled {
+      background: var(--theme-cta-background-primary-disabled);
+    }
+
+  }
+
+  // &.btn-primary--dark {
+  //   background-color: $color-red-30;
+  //   box-shadow: none;
+  //   color: var(--theme-cta-text-primary);
+
+
+  //   i[class^=lely-icon-] {
+  //     color: var(--theme-primbtn-icon);
+  //   }
+
+  //   &:active,
+  //   &:focus,
+  //   &:not(:disabled):not(.disabled):active {
+  //     background-color: $color-neutral-10;
+  //   }
+
+  //   @include media-breakpoint-up(md) {
+  //     &:hover {
+  //       background-color: $color-neutral-10;
+  //     }
+  //   }
+
+  //   &[disabled] {
+  //     opacity: 1;
+  //     background-color: #D3A7AC;
+  //   }
+  // }
+
+  &.btn-secondary--outline {
+    border: 1px solid $color-white-100;
+    background-color: transparent;
+    color: $color-white-100;
+    box-shadow: none;
+
+    i[class^=lely-icon-] {
+      color: $color-white-100;
+    }
+
+    &:active,
+    &:focus,
+    &:not(:disabled):not(.disabled):active {
+      border: 1px solid $color-neutral-80;
+      color: $color-neutral-10;
+
+      i[class^=lely-icon-] {
+        color: $color-neutral-50;
+      }
+    }
+
+    @include media-breakpoint-up(md) {
+      &:hover {
+        border: 1px solid $color-neutral-80;
+        color: $color-neutral-10;
+
+        i[class^=lely-icon-] {
+          color: $color-neutral-50;
+        }
+      }
+    }
+  }
+
+  &.btn-secondary {
+    background-color: var(--theme-cta-background-secondary);
+    color: var(--theme-cta-text-secondary);
+    border:1px solid var(--theme-secbtn-border);
+    text-decoration: none;
+
+    i[class^=lely-icon-]:before {
+      color: var(--theme-cta-text-secondary);
+    }
+
+    &:active,
+    &:focus,
+    &:not(:disabled):not(.disabled):active {
+      background-color: var(--theme-cta-background-secondary-active);
+      box-shadow: var(--theme-secbtn-shadow);
+      border: var(--theme-btn-border-px) solid var(--theme-secbtn-border-active);
+    }
+
+    &:hover {
+      background-color: var(--theme-cta-background-secondary-hover);
+    }
+
+    &--no-border {
+      border: none;
+    }
+
+    &--expandableList {
+      color: var(--theme-secbtn-text);
+        border: none;
+        box-shadow: none;
+
+
+      &:active,
+      &:focus,
+      &:not(:disabled):not(.disabled):active {
+        color: var(--theme-secbtn-text);
+        background-color: inherit;
+        border: none;
+
+        i[class^=lely-icon-]:before {
+          color: var(--theme-secbtn-text);
+        }
+      }
+
+
+      &:hover {
+        box-shadow: 0 0 0 3px rgba($color-neutral-80, 0.6);
+        background-color: inherit;
+      }
+    }
+
+    &.dropdown-toggle:focus {
+      box-shadow: var(--theme-secbtn-shadow) rgba(var(--theme-secbtn-border-active), 0.2);
+    }
+  }
+
+  &.btn-icon {
+    box-shadow: none;
+    line-height: normal;
+    color: $color-neutral-50;
+    display: inline-block;
+    transition: $transition-in-fast;
+    text-decoration: none;
+    cursor: pointer;
+    text-decoration: none;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+
+    height: 40px;
+    padding: 0;
+    width: 40px;
+
+
+    i[class^="lely-icon-"],
+    i[class*="lely-icon-"] {
+      @include font-size-token(lg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 18px;
+      color: $color-neutral-50;
+      transition: $transition-in-fast;
+      margin-right: 0;
+
+      &.lely-icon-dots-horizontal {
+        font-size: 4px;
+      }
+    }
+
+    &:active,
+    &:focus,
+    &:not(:disabled):not(.disabled):active:focus {
+      box-shadow: none;
+      outline: none;
+      color: $color-neutral-50;
+      text-decoration: none;
+    }
+
+    &:hover {
+      text-decoration: none;
+
+      i[class^="lely-icon-"],
+      i[class*="lely-icon-"] {
+        color: $color-neutral-50;
+      }
+    }
+
+    //Hide triangle icon on btn-icon that has a dropdown
+    &.dropdown-toggle {
+      &:after {
+        display: none;
+      }
+    }
+  }
+
+  &.btn-large {
+    height: 40px;
+    width: 40px;
+    transform: scale(1.5);
+  }
+
+  &.btn-advice {
+    background-color: transparent;
+    color: $color-yellow-80;
+    box-shadow: none;
+
+    &:hover,
+    &:active,
+    &:focus {
+
+      i[class^="lely-icon-"],
+      i[class*="lely-icon-"] {
+        color: $color-yellow-80 !important;
+      }
+    }
+
+    &:hover:not(.btn-icon),
+    &:active:not(.btn-icon),
+    &:focus:not(.btn-icon) {
+      text-decoration: underline;
+    }
+
+    i[class^="lely-icon-"],
+    i[class*="lely-icon-"] {
+      color: $color-yellow-80;
+    }
+  }
+
+  &.btn-warning {
+    background-color: transparent;
+    color: $color-warning-50;
+    box-shadow: none;
+
+    &:hover,
+    &:active,
+    &:focus {
+
+      i[class^="lely-icon-"],
+      i[class*="lely-icon-"] {
+        color: $color-orange-60 !important;
+      }
+    }
+
+    &:hover:not(.btn-icon),
+    &:active:not(.btn-icon),
+    &:focus:not(.btn-icon) {
+      text-decoration: underline;
+    }
+
+    i[class^="lely-icon-"],
+    i[class*="lely-icon-"] {
+      color: $color-warning-50;
+    }
+  }
+
+  &.btn-critical {
+    background-color: transparent;
+    color: $color-error-50;
+    box-shadow: none;
+
+    &:hover,
+    &:active,
+    &:focus {
+
+      i[class^="lely-icon-"],
+      i[class*="lely-icon-"] {
+        color: $color-error-50 !important;
+      }
+    }
+
+    &:hover:not(.btn-icon),
+    &:active:not(.btn-icon),
+    &:focus:not(.btn-icon) {
+      text-decoration: underline;
+    }
+
+    i[class^="lely-icon-"],
+    i[class*="lely-icon-"] {
+      color: $color-error-50;
+    }
+  }
+
+  &.btn-success {
+    background-color: transparent;
+    color: $color-success-50;
+    box-shadow: none;
+
+    &:hover,
+    &:active,
+    &:focus {
+
+      i[class^="lely-icon-"],
+      i[class*="lely-icon-"] {
+        color: $color-success-50 !important;
+      }
+    }
+
+    &:hover:not(.btn-icon),
+    &:active:not(.btn-icon),
+    &:focus:not(.btn-icon) {
+      text-decoration: underline;
+    }
+
+    i[class^="lely-icon-"],
+    i[class*="lely-icon-"] {
+      color: $color-success-50;
+    }
+  }
+
+}
+
+.btn-divider {
+  margin: 0 10px;
+  width: 1px;
+  height: 20px;
+  background: $color-neutral-80;
+}
+
+.btn-close-banner {
+  @include btn-close-banner;
+}

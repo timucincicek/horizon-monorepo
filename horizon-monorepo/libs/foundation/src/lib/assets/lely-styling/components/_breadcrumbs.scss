@@ -1,0 +1,85 @@
+@use "../abstracts/" as *;
+
+nav {
+    &[aria-label="breadcrumb"] {
+        .breadcrumb {
+            display: none;
+            padding: 0;
+            margin: 0;
+            background: none;
+            border-radius: 0;
+
+            @include media-breakpoint-up(md) {
+                display: flex;
+            }
+
+            .breadcrumb-item {
+                // Mimic a <H3>
+                @include text-size(2xl);
+                display: flex;
+                align-items: center;
+
+                @include media-breakpoint-up(md) {
+                    @include text-size(3xl);
+                }
+
+                &--icon {
+                    position: relative;
+                    top: 2px;
+
+                    &.breadcrumb-item {
+                        a {
+                            text-decoration: none;
+                        }
+                    }
+                }
+
+                + .breadcrumb-item {
+                    padding-left: 0;
+                    margin-left: 18px;
+
+                    &:before {
+                        @include text-size(base);
+
+                        content: "/";
+                        display: inline-block;
+                        padding-right: 0;
+                        margin-right: 18px;
+                        color: $color-neutral-80;
+                        font-weight: $font-weight-regular;
+                    }
+                }
+
+                &.active {
+                    a {
+                        pointer-events: none;
+                        text-decoration: none;
+                    }
+                }
+
+                a {
+                    color: $color-neutral-10;
+                    margin-bottom: 0;
+                    text-decoration: underline;
+
+                    &:hover,
+                    &:focus,
+                    &:active {
+                        text-decoration: none;
+
+                        i[class^="lely-icon-"],
+                        i[class*=" lely-icon-"] {
+                            color: $color-neutral-10;
+                        }
+                    }
+
+                    i[class^="lely-icon-"],
+                    i[class*=" lely-icon-"] {
+                        margin-right: 0;
+                        transition: $transition-fast;
+                    }
+                }
+            }
+        }
+    }
+}

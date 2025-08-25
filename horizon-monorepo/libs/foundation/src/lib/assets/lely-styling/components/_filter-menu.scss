@@ -1,0 +1,66 @@
+@use '../abstracts/' as *;
+
+$-top-offset-sm: 64px;
+$-top-offset-lg: 80px;
+
+.filter-menu {
+
+    &__sidebar {
+        background: var(--theme-background-light);
+        color: var(--theme-text-default);
+
+        border-radius: 4px 0 0 0;
+        box-shadow: $box-shadow-md;
+        position: fixed;
+        right: 0;
+
+        top: $-top-offset-sm;
+        height: calc(100vh - #{$-top-offset-sm});
+
+        max-width: 0;
+        padding: spacing(4) 0;
+        width: 100%;
+
+        transition: width 0.3s;
+        z-index: 1001;
+
+        @include media-breakpoint-up(sm) {
+            top: $-top-offset-lg;
+            height: calc(100vh - #{$-top-offset-lg});
+        }
+
+        &.show {
+            max-width: 360px;
+            padding: spacing(4);
+        }
+
+    }
+
+    &__inner {
+        display: block;
+        position: relative;
+        padding-bottom: spacing(12);
+        height: 100%;
+        width: 100%;
+        overflow-y: auto;
+    }
+
+    &__backdrop {
+        display: none;
+        background-color: $color-neutral-10;
+
+        opacity: 0;
+        top: 60px;
+        left: 0;
+        position: fixed;
+        height: 100%;
+        width: 100%;
+        z-index: 1000;
+
+        &.show {
+            display: block;
+            animation: fadeBackdrop 0.25s ease-out forwards;
+        }
+    }
+
+}

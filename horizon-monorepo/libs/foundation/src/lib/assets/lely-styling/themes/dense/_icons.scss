@@ -1,0 +1,9 @@
+@use "../../abstracts/" as *;
+
+@include selector-theme-dense {
+    @include selector-lely-icon {
+        &::before {
+            font-size: 20px;
+        }
+    }
+}

@@ -1,0 +1,84 @@
+@use '../../../abstracts/' as *;
+
+$-radio-base: 24px;
+
+.form__radio {
+    position: relative;
+    padding: token-spacing(md) 0;
+
+    &__group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    label {
+        @include text-size(base);
+        color: var(--theme-text-default);
+        cursor: pointer;
+        user-select: none;
+        display: flex;
+        align-items: center;
+
+        // combine the GAP and RADIO SIZE to create the whitespace for the psuedo element
+        padding-left: calc(#{token-spacing(sm)} + #{$-radio-base});
+
+        &:before,
+        &:after {
+            content: "";
+            position: absolute;
+            border-radius: 100%;
+            transition: background $transition-fast;
+        }
+
+        &:before {
+            left: 0;
+            height: $-radio-base;
+            width: $-radio-base;
+
+            border: $border-width-base solid var(--theme-border-primary-default);
+            background: var(--theme-background-light);
+        }
+
+        &:after {
+            left: $-radio-base * 0.25;
+            height: $-radio-base * 0.5;
+            width: $-radio-base * 0.5;
+
+            background: var(--theme-background-light);
+        }
+
+        &:hover:before {
+            border-color: var(--theme-border-primary-hover);
+        }
+    }
+
+    input[type="radio"] {
+        // WCAG: hide the checkbox using the screen-reader-only set;
+        // DO NOT USE DISPLAY NONE - this disables TabKey interactions.
+        @include screen-reader-text;
+
+        &:checked ~ label:after {
+            background: var(--theme-background-brand-primary);
+        }
+
+        &:focus-visible {
+            ~ label:before {
+                outline: $border-width-lg solid;
+                outline-color: var(--theme-border-focus);
+                border-color: var(--theme-border-focus);
+            }
+        }
+
+        @include is-disabled {
+            ~ label {
+                cursor: not-allowed;
+
+                &:before,
+                &:after {
+                    opacity: $opacity-token-lg;
+                }
+            }
+        }
+    }
+
+}

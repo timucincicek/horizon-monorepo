@@ -1,0 +1,93 @@
+@use "../../../abstracts/" as *;
+
+$-checkbox-base: 24px;
+
+.form__checkbox {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: token-spacing(md) 0;
+
+    label {
+        @include text-size(base);
+        color: var(--theme-text-default);
+        cursor: pointer;
+        user-select: none;
+
+        // Combine the GAP and CHECKBOX SIZE manually to create the whitespace for the psuedo element to overlay.
+        padding-left: calc(#{token-spacing(sm)} + #{$-checkbox-base});
+
+        &:before {
+            content: "";
+            background-color: var(--theme-background-light);
+            border: $border-width-base solid var(--theme-border-primary-default);
+            border-radius: $border-radius-sm;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            position: absolute;
+            left: 0;
+
+            transition: background $transition-fast;
+            height: $-checkbox-base;
+            width: $-checkbox-base;
+        }
+
+        &:hover:before {
+            border-color: var(--theme-border-primary-hover);
+        }
+    }
+
+    input[type="checkbox"] {
+        
+        // WCAG: do not DISPLAY: NONE - instead use "screen reader only" visibility, this way
+        // the Checkbox can still be focus/targeted with the TAB key.
+        @include screen-reader-text;
+
+        // Add "checked" state to the <label :before> if the input is checked
+        &:checked ~ label:before {
+            @include lely-icon(check);
+
+            color: var(--theme-text-light);
+            background: var(--theme-background-primary-default);
+            border-color: var(--theme-background-primary-default);
+        }
+
+        &:hover:checked {
+            ~ label:before {
+                background: var(--theme-background-primary-hover);
+                border-color: var(--theme-background-primary-hover); 
+            }
+        }
+
+        // focus-visible: focus visuals when using TAB.
+        &:focus-visible {
+            ~ label:before {
+                outline: $border-width-lg solid;
+                outline-color: var(--theme-border-focus);
+                border-color: var(--theme-border-focus);
+            }
+        }
+
+        @include is-disabled {
+            ~ label {
+                cursor: not-allowed;
+
+                &:before {
+                    opacity: $opacity-token-lg;
+                }
+            }
+        }
+    }
+
+    // .form__checkbox--partial ==>  <div className="form__checkbox form__checkbox--partial" ...
+    &--partial {
+
+        // Use a "minus" icon instead of "check" to indicate Indeterminate/Partial Selection
+        input[type="checkbox"]:checked ~ label:before {
+            @include lely-icon(minus);
+        }
+    }
+}

@@ -1,0 +1,49 @@
+@use "../../../abstracts/" as *;
+
+@mixin -select-icon-props {
+    @include text-size(xl);
+
+    color: var(--theme-text-subtle);
+    position: absolute;
+    pointer-events: none;
+    right: spacing(3);
+    top: spacing(4);
+    height: 20px;
+    width: 20px;
+}
+
+.form__control {
+    select {
+        cursor: pointer;
+        padding-left: 0;
+    }
+
+    option {
+        color: var(--theme-text-default);
+    }
+
+    &:has(select) {
+        &::after {
+            @include lely-icon(caret-down);
+            @include -select-icon-props;
+        }
+
+        .form__control-trail {
+            padding-right: spacing(6);
+        }
+    }
+
+    &:has(select:active),
+    &:has(select:focus) {
+        &:not(:has(select:disabled):not(:has(.disabled))) {
+            &::after {
+                @include lely-icon(caret-up);
+                @include -select-icon-props;
+            }
+        }
+    }
+
+    &-top:has(select) {
+        height: $form-control-height;
+    }
+}

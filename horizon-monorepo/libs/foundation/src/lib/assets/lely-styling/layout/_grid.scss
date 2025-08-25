@@ -1,0 +1,67 @@
+@use "../abstracts/" as *;
+@use "sass:map";
+
+.grid {
+    display: grid;
+    @include grid-gutters(xs);
+    grid-template-columns: grid-container-columns(xs);
+
+    @include media-breakpoint-up(sm) {
+        @include grid-gutters(sm);
+        grid-template-columns: grid-container-columns(sm);
+    }
+
+    @include media-breakpoint-up(md) {
+        @include grid-gutters(md);
+        grid-template-columns: grid-container-columns(md); 
+    }
+
+    @include media-breakpoint-up(lg) {
+        @include grid-gutters(lg);
+        grid-template-columns: grid-container-columns(lg);
+    }
+
+    @include media-breakpoint-up(xl) {
+        @include grid-gutters(xl);
+        grid-template-columns: grid-container-columns(xl);
+    }
+
+    &__col {
+        grid-column: span #{map.get($grid-column-count, xs)};
+        
+        @for $-i from 1 through map.get($grid-column-count, xs) {
+            &-#{$-i} {
+                grid-column: span $-i;
+            }
+        }
+
+        @each $-key, $-value in $grid-breakpoints {
+            // exclude XS (0) as this is the default/untyped breakpoint.
+            @if $-value != 0 {
+                @include media-breakpoint-up($-key) {
+                    $-columns: map.get($grid-column-count, $-key);
+                    grid-column: span $-columns;
+
+                    @for $-i from 1 through $-columns {
+                        &--#{$-key}-#{$-i} {
+                            grid-column: span $-i;
+                        }
+                    }
+
+                }
+            }
+        }
+    }
+
+    &__row {
+        grid-row: span 1;
+
+        @include generate-for-each-media {
+            @for $-i from 1 through 8 {
+                &-#{$-i} {
+                    grid-row: span $-i;
+                }
+            }
+        }
+    }
+}

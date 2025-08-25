@@ -1,0 +1,138 @@
+@use "../../abstracts/" as *;
+
+.form {
+    // .form__control -> default form control div
+    &__control {
+        display: flex;
+        flex-direction: column;
+        gap: token-spacing(2xs);
+        margin-bottom: spacing(4);
+        min-width: $form-control-min-width;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+
+        input,
+        select,
+        label {
+            @include truncate-text;
+            grid-column: 1;
+        }
+
+        input,
+        select {
+            background: none;
+        }
+
+        &:has(input:disabled),
+        &:has(textarea:disabled),
+        &:has(select:disabled),
+        &:has(.disabled) {
+            cursor: not-allowed;
+            opacity: $opacity-token-lg;
+
+            label,
+            input,
+            textarea,
+            select {
+                cursor: not-allowed;
+            }
+        }
+
+        // .form__control-top
+        &-top {
+            display: grid;
+            grid-template-columns: 1fr auto;
+
+            border-radius: $border-radius-sm;
+            border: $border-width-base solid var(--theme-border-primary-default);
+            background-color: var(--theme-background-light);
+
+            padding: spacing(2) spacing(3);
+            min-height: $form-control-height;
+            width: 100%;
+            transition: $transition-fast;
+
+            &:has(input) {
+                height: $form-control-height;
+            }
+
+            &:hover {
+                border-color: var(--theme-border-primary-hover);
+            }
+
+            &:active,
+            &:has(:active) {
+                border-color: var(--theme-border-primary-active);
+            }
+
+            &:focus,
+            &:focus-within {
+                border-color: var(--theme-border-focus);
+
+                outline: 1px solid var(--theme-border-focus);
+                outline-style: auto;
+            }
+        }
+
+        &-bottom {
+            display: flex;
+            align-items: flex-start;
+            gap: spacing(2);
+            flex-direction: row;
+        }
+
+        input,
+        textarea,
+        select {
+            @include text-size(base);
+            border: 0;
+            border-radius: $border-radius-sm;
+
+            outline: 0;
+            color: var(--theme-text-default);
+            width: 100%;
+            -webkit-appearance: none;
+
+            @include autofill(
+                var(--theme-background-secondary-default),
+                var(--theme-text-default)
+            );
+
+            @include placeholder {
+                color: var(--theme-text-subtle);
+            }
+        }
+
+        input {
+            min-width: calc(#{$form-control-min-width} - #{spacing(3)});
+            padding: 0;
+            transition: $transition-fast;
+
+            // Floating-right Icon space (used in date/time, etc)
+            &::after {
+                color: var(--theme-text-subtle);
+                position: absolute;
+                right: spacing(3);
+                top: spacing(3);
+                pointer-events: none;
+            }
+        }
+
+        label {
+            @include text-size(xs);
+            color: var(--theme-text-subtle);
+            cursor: text;
+        }
+
+        &--invalid,
+        &:has(:invalid) {
+            color: var(--theme-text-error);
+
+            .form__control-top {
+                border-color: var(--theme-border-error);
+                outline-color: var(--theme-border-error);
+            }
+        }
+    }
+}

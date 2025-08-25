@@ -1,0 +1,52 @@
+@use "../abstracts/" as *;
+
+.card {
+  border-radius: $border-radius-sm;
+  border: 1px solid var(--theme-border-subtle);
+  background-color: var(--theme-background-light);
+  display: block;
+  padding: token-spacing(lg);
+  overflow-wrap: break-word;
+  word-break: break-word;
+  width: 100%;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__header-title {
+    display: flex;
+    align-items: center;
+    .card__title {
+      @include text-size(md);
+    }
+    .card__count {
+      font-weight: $font-weight-regular;
+      line-height: 1;
+      margin-left: 3px;
+    }
+  }
+
+  &__header-divider {
+    display: block;
+    width: 1px;
+    height: 1em;
+    background-color: var(--theme-border-default);
+    margin: 0 8px;
+    border-radius: 1px;
+    }
+
+  &__body {
+    margin-top: token-spacing(md);
+  }
+
+  &--borderless {
+    border-color: transparent;
+  }
+
+  &__group {
+    gap: token-spacing(sm);
+  }
+}

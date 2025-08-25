@@ -1,0 +1,62 @@
+@use "../../abstracts/" as *;
+
+%-tag-subtle-default {
+    border-color: var(--theme-border-information);
+    background: var(--theme-background-information-subtle);
+    color: var(--theme-text-information);
+}
+
+.tag {
+    @include text-size(base);
+    @include truncate-text;
+
+    display: flex;
+    border-radius: $border-radius-sm;
+    border: $border-width-base solid transparent;
+
+    gap: token-spacing(xs);
+    padding: token-spacing(xs);
+    max-width: 200px;
+
+    @include selector-lely-icon {
+        display: inline-flex;
+    }
+
+    &.tag--subtle {
+        @extend %-tag-subtle-default;
+    }
+}
+
+.tag--subtle {
+    @extend %-tag-subtle-default;
+
+    &.tag--information {
+        @extend %-tag-subtle-default;
+    }
+
+    &.tag--advice {
+        font-weight: $font-weight-regular;
+
+        background-color: var(--theme-background-advice-subtle);
+        border-color: var(--theme-border-advice);
+        color: var(--theme-text-light-inverted);
+    }
+
+    &.tag--warning {
+        background-color: var(--theme-background-warning-subtle);
+        border-color: var(--theme-border-warning);
+        color: var(--theme-text-light-inverted);
+    }
+
+    &.tag--error {
+        background-color: var(--theme-background-error-subtle);
+        border-color: var(--theme-border-error);
+        color: var(--theme-text-light-inverted);
+    }
+
+    &.tag--success {
+        background-color: var(--theme-background-success-subtle);
+        border-color: var(--theme-border-success);
+        color: var(--theme-text-light-inverted);
+    }
+}

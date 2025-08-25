@@ -1,0 +1,61 @@
+
+@use "../../variables/" as *;
+@use "../../functions/" as fn;
+@use "../form-elements/shared" as form;
+@use "../tokenized-text" as txt;
+
+@mixin button-defaults {
+    -moz-appearance: none;
+    -webkit-appearance: none;
+
+    cursor: pointer;
+    text-align: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: fn.token-spacing(sm);
+    padding: fn.spacing(3);
+
+    background: none;
+    border: $border-width-base solid transparent;
+    border-radius: $border-radius-sm;
+
+    @include txt.text-size(base);
+    font-weight: $font-weight-regular;
+
+    margin: 0;
+    opacity: 1;
+    transition: $transition-fast;
+    width: auto;
+
+    @include form.is-disabled {
+        cursor: not-allowed;
+        opacity: $opacity-token-lg;
+    }
+
+    &:focus-visible {
+        outline: $border-width-lg solid;
+        outline-color: var(--theme-border-focus);
+        outline-offset: $border-width-lg;
+    }
+}
+
+@mixin button-state-hover {
+    &:not(:disabled):not(.disabled):hover {
+        @content;
+    }
+}
+
+@mixin button-state-active {
+    &:not(:disabled):not(.disabled):active {
+        @content;
+    }
+}
+
+@mixin button-inverted {
+    &[inverse],
+    &-inverse {
+        @content;
+    }  
+}

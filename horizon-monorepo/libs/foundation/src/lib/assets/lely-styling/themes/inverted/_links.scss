@@ -1,0 +1,28 @@
+@use "../../abstracts/" as *;
+
+a.link,
+.link {
+
+    &[inverse],
+    &--inverse {
+        color: var(--theme-text-primary-inverted-default);
+
+        &:hover {
+            color: var(--theme-text-primary-inverted-hover);
+        }
+
+        &:active {
+            color: var(--theme-text-primary-inverted-active);
+        }
+
+        &:focus,
+        &:focus-visible {
+            outline-color: var(--theme-border-primary-inverted-default);
+        }
+
+        &:disabled,
+        &.disabled {
+            @extend %link-disabled-state;
+        }
+    }
+}

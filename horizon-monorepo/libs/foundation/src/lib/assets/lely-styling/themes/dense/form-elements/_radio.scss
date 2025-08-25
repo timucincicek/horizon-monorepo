@@ -1,0 +1,7 @@
+@use "../../../abstracts/" as *;
+
+@include selector-theme-dense {
+    .form__radio {
+        padding: token-spacing(2xs) 0;
+    }
+}

@@ -1,0 +1,7 @@
+<widget title="Favorite reports" [icon]="Icon.Reports" [count]="favoriteReports().length">
+    <lely-list>
+        @for(report of favoriteReports(); track report.id){
+        <lely-list-item [count]="report.count" badgeType="neutral" [title]="report.text" [trailingIcon]="true" />
+        }
+    </lely-list>
+</widget>

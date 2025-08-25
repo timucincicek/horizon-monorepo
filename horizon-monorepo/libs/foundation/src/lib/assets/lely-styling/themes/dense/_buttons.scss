@@ -1,0 +1,9 @@
+@use "../../abstracts/" as *;
+
+@include selector-theme-dense {
+    button,
+    .button {
+        padding: 0 token-spacing(xs);
+        gap: token-spacing(xs);
+    }
+}

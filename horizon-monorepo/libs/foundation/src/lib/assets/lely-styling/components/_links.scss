@@ -1,0 +1,47 @@
+@use "../abstracts/" as *;
+
+// The .link class is not necessary to style default URLs/Anchors; rather this is to create larger, clickable URLs such as Navigation events.
+a.link,
+.link {
+    display: inline-flex;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    padding: token-spacing(md);
+    gap: token-spacing(sm);
+    text-decoration: none;
+    transition: none;
+    border-radius: token-spacing(sm);
+
+    @include selector-lely-icon {
+        display: contents;
+    }
+
+    &:hover,
+    &:active {
+        // a <SPAN> is underlined instead of the <a> -> otherwise
+        // The icon inside the <A> keeps being underlined, even when
+        // using decoration none!important..
+        > span {
+            text-decoration: underline;
+        }
+
+        @include selector-lely-icon {
+            &::before {
+                text-decoration: none;
+            }
+        }
+    }
+
+    &:focus,
+    &:focus-visible {
+        outline: $border-width-lg solid;
+        outline-color: var(--theme-border-focus);
+        outline-offset: $border-width-base;
+    }
+
+    &:disabled,
+    &.disabled {
+        @extend %link-disabled-state;
+    }
+}

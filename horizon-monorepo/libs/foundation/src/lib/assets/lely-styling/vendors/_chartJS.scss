@@ -1,0 +1,31 @@
+@use '../abstracts/' as *;
+
+.chartjs {
+
+    // .chartjs-container
+    &-container {
+        position: relative;
+        margin: auto;
+        height: auto;
+        width: 99%; // works way better than 100% for ... some reason.
+
+        // Set min-heights for handling redrawing.
+        min-height: 400px;
+
+        @include media-breakpoint-up(md) {
+            min-height: 520px;
+        }
+
+        // .chartjs-container--compact
+        &--compact {
+            min-height: 320px;
+            
+            @include media-breakpoint-up(md) {
+                min-height: 360px;
+            }
+        }
+        
+    }
+
+
+}

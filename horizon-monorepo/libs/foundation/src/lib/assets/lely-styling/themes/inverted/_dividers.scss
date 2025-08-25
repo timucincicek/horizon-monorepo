@@ -1,0 +1,8 @@
+@use "../../abstracts/" as *;
+
+.divider {
+    &[inverse],
+    &--inverse {
+        background-color: var(--theme-border-light);
+    }
+}

@@ -1,0 +1,12 @@
+@use "sass:map";
+@use "../variables/grid" as g;
+
+@function grid-container-columns($_name, $_columns: g.$grid-column-count) {
+    $-columns: map.get($_columns, $_name);
+
+    @if $-columns {
+        @return repeat(#{$-columns}, 1fr);
+    } @else {
+        @error "No grid-columns found for #{$_name}";
+    }
+}

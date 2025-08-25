@@ -1,0 +1,18 @@
+@use "../variables/grid" as g;
+@use "sass:map";
+
+// get the standard gutters/spacing for Grid based on breakpoint
+// ($_name) => name === breakpoint, i.e. lg, xl, sm..
+@mixin grid-gutters($_name) {
+    gap: map.get(g.$grid-gutters, $_name);
+}
+
+// Pre-defined properties for containers, including the grid-gutters defined above
+// in case the containers are going to be using flexbox
+@mixin grid-container-properties($_name) {
+    $-margin: map.get(g.$grid-margins, $_name);
+
+    @include grid-gutters($_name);
+    max-width: map.get(g.$grid-container-widths, $_name);
+    width: calc(100% - #{$-margin * 2});
+}

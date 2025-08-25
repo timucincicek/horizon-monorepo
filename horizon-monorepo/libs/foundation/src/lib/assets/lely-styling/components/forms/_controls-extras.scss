@@ -1,0 +1,82 @@
+@use "../../abstracts/" as *;
+
+.form {
+    // .form__helper -> helper text
+    &__helper {
+        @include text-size(md);
+        @include truncate-multiline(2);
+        color: var(--theme-text-subtle);
+        flex: 1;
+    }
+
+    // .form__counter -> i.e. "0/255" text counter for textareas
+    &__counter {
+        @include text-size(md);
+        color: var(--theme-text-subtle);
+        flex: 0;
+        margin-left: auto;
+    }
+
+    // Expand form__control
+    &__control {
+        // .form__control-trail
+        &-trail {
+            display: inline-flex;
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            color: var(--theme-text-subtle);
+            pointer-events: none;
+            align-items: center;
+            gap: spacing(2);
+            padding-left: spacing(2);
+
+            @include truncate-text;
+
+            @include selector-lely-icon {
+                height: 24px;
+                @include text-size(base);
+            }
+        }
+
+        &__button {
+            display: inline-flex;
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            align-items: center;
+            padding-left: spacing(2);
+            height: spacing(8);
+            cursor: pointer;
+            z-index: 2;
+
+            button {
+                max-width: 40px;
+                max-height: 40px;
+                margin-top: spacing(2);
+                margin-right: -#{spacing(2)};
+            }
+
+            @include selector-lely-icon {
+                &::before {
+                    font-size: 20px;
+                }
+            }
+        }
+
+        // Apply .form__control ERROR/INVALID state changes to the additions/extras
+        &--invalid,
+        &:has(:invalid) {
+            .form__helper {
+                color: var(--theme-text-error);
+                padding-left: spacing(6);
+
+                &:before {
+                    @include lely-icon(information);
+                    @include font-size-token(xl);
+                    
+                    position: absolute;
+                    left: 0;
+                }
+            }
+        }
+    }
+}

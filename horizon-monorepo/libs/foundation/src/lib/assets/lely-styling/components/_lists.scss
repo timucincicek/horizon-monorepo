@@ -1,0 +1,12 @@
+@use '../abstracts/' as *;
+
+.list--unstyled {
+    list-style-type: none;
+    padding-inline-start: 0;
+}
+
+.list--spaced {
+    li + li {
+        margin-top: 16px;
+    }
+}

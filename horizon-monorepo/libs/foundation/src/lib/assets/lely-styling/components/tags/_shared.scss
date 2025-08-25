@@ -1,0 +1,43 @@
+@use "../../abstracts/" as *;
+
+.badge,
+.tag {
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+
+    // Default ( Information )
+    &,
+    &--information {
+        color: var(--theme-text-default-inverted);
+        background-color: var(--theme-background-information);
+    }
+
+    // Variants
+    &--advice {
+        font-weight: $font-weight-medium;
+        color: var(--theme-text-default); // Missing token?
+        background-color: var(--theme-background-advice);
+    }
+
+    &--warning {
+        color: var(--theme-text-light); // Missing token?
+        background-color: var(--theme-background-warning);
+    }
+
+    &--error {
+        color: var(--theme-text-light); // Token?
+        background-color: var(--theme-background-error);
+    }
+
+    &--success {
+        color: var(--theme-text-light); // Token?
+        background-color: var(--theme-background-success);
+    }
+
+    &--neutral {
+        color: var(--theme-text-default); // Token?
+        background-color: var(--theme-background-default);
+        border: $border-width-base solid var(--theme-border-default);
+    }
+}

@@ -1,0 +1,19 @@
+@use "sass:map";
+@use "../variables/typography" as *;
+
+// Default Token/Text scaling Mixin: Returns both Font-size and line-height.
+// i.e.  @include text-size(base);  --->  line-height: 24px; font-size: 16px;
+@mixin text-size($-key, $-tokens: $body-text-tokens) {
+    $-token: map.get($-tokens, $-key);
+
+    font-size: map.get($-token, font-size);
+    line-height: map.get($-token, line-height);
+}
+
+// Exception: get only the Font-Size from token, for example for use in form control inputs and buttons
+// that come packed with strict, non-default line-heights. (i.e. font-size 16px, but line-height 40px)
+@mixin font-size-token($-key, $-tokens: $body-text-tokens) {
+    $-token: map.get($-tokens, $-key);
+
+    font-size: map.get($-token, font-size);
+}

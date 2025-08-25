@@ -1,0 +1,8 @@
+<widget title="Attentions" [icon]="Icon.Warning" [count]="totalCount()">
+    <lely-list>
+        @for(attention of attentions(); track attention.id){
+        <lely-list-item [count]="attention.count" badgeType="error" accentType="error" [title]="attention.text"
+            [trailingIcon]="true" />
+        }
+    </lely-list>
+</widget>

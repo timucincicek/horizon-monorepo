@@ -1,0 +1,31 @@
+@use "../../abstracts" as *;
+
+.sidebar-link {
+  background-color: var(--theme-background-brand-primary);
+  color: var(--theme-text-light);
+  display: flex;
+  gap: token-spacing(xl);
+  justify-items: center;
+  overflow: hidden;
+  padding: token-spacing(md);
+  width: 100%;
+
+  & > i {
+    text-align: center;
+    flex: 0;
+  }
+
+  & > span {
+    @include text-size(md);
+    align-self: center;
+    flex: 1;
+    white-space: nowrap;
+
+  }
+
+  &:hover {
+    text-decoration: none;
+    color: var(--theme-text-light);
+    background-color: var(--theme-background-brand-secondary);
+  }
+}

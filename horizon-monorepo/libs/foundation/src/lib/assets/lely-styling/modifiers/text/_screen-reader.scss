@@ -1,0 +1,6 @@
+@use '../../abstracts/mixins/' as *;
+
+.screen-reader-text,
+.sr-only {
+    @include screen-reader-text;
+}

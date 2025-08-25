@@ -1,0 +1,7 @@
+@use "../../../abstracts/" as *;
+
+@include selector-theme-dense {
+    .form__toggle {
+        padding: token-spacing(2xs) 0;
+    }
+}

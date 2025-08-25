@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../dist/out-tsc",
+    "declaration": true,
+    "declarationMap": true,
+    "inlineSources": true,
+    "types": []
+  },
+  "exclude": [
+    "storage/src/**/*.spec.ts",
+    "src/test-setup.ts",
+    "jest.config.ts",
+    "storage/src/**/*.test.ts"
+  ],
+  "include": ["storage/src/**/*.ts", "src/index.ts", "src/test-setup.ts"]
+}

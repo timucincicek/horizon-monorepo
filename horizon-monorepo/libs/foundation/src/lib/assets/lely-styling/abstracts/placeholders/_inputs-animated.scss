@@ -1,0 +1,46 @@
+@use "../mixins/" as mx;
+@use "../functions/" as fn;
+@use "../variables/" as v;
+
+%empty-input-body {
+    opacity: 0;
+    transition: 0s;
+}
+
+%empty-input-specific-body {
+    padding-bottom: 10px;
+    position: absolute;
+    top: fn.spacing(5);
+}
+
+%empty-input-label {
+    @include mx.text-size(base);
+    transition: 0.3s;
+    padding-bottom: fn.spacing(2);
+    pointer-events: none;
+}
+
+%empty-input-specific-label {
+    padding-top: fn.spacing(3);
+    margin-top: -4px;
+    z-index: 2;
+}
+
+%empty-input-active-label {
+    @include mx.text-size(xs);
+    pointer-events: initial;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+}
+
+%empty-input-active-body {
+    opacity: 1;
+}
+
+%empty-input-specific-active-body {
+    position: relative;
+    top: 0;
+    padding-bottom: 0;
+    transition: opacity v.$transition-fast;
+}

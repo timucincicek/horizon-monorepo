@@ -1,0 +1,16 @@
+@use 'sass:map';
+@use '../variables/layout';
+
+// Near direct clones of the bootstrap breakpoint functions: grabbing MIN and MAX values for breakpoints.
+
+@function get-breakpoint-min($_name, $_breakpoints: layout.$grid-breakpoints) {
+    $_min: map.get($_breakpoints, $_name);
+
+    @return if($_min != 0, $_min, null);
+}
+
+@function get-breakpoint-max($_name, $_breakpoints: layout.$grid-breakpoints) {
+    $_max: map.get($_breakpoints, $_name);
+
+    @return if($_max and $_max > 0, ($_max - 0.02), null);
+}

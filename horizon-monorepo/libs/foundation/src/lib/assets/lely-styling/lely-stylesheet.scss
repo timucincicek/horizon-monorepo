@@ -1,0 +1,27 @@
+/*!
+ * Lely Design System Stylesheet for foundation
+ * Do not change anything in these files and folder, add a new file in your source folder and load it after the lely-stylesheet.
+ */
+
+// Vendors - 3rd party libraries, fixes, and stylesheets, such as an offline copy of the Ubuntu google font
+// Loaded early to be easy to overrule. Generally files in vendors are "Not our code".
+@forward './vendors/';
+
+// Base - all CORE/BASE styling rules.
+@forward './base/';
+
+// Layout - macro scale components (usually consisting of multiple parts) such as Grids, Sidebars
+@forward './layout/';
+
+// Components - previously "elements" - collection of smaller components, tiny modules.
+@forward './components/';
+
+// Modifiers - classes that generally do tiny changes - such as overriding the margins/paddings, apply color exceptions...
+@forward './modifiers/';
+
+// Pages - Rules applying/existing only for very specific page templates, such as the Login Page template.
+// As a general rule, try to build pages/interfaces without adding to /pages/.
+@forward './pages/';
+
+// Themes: Themes such as "DENSE" component rules. Loaded last as theme rules are alternatives to pre-existing rules.
+@forward './themes/';

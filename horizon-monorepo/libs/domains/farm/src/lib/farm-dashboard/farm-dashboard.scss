@@ -1,0 +1,33 @@
+/* 
+  .left {
+    flex-shrink: 0;           
+    border-right: 1px solid #ddd;
+    overflow-y: auto;
+    display: grid;
+    grid-gap: 1rem;
+    grid-template-columns: 1fr;
+    min-width: 340px;
+    height: fit-content;
+  }
+
+
+  .main {
+    flex: 1;
+    padding: 1rem;
+    display: grid;
+    grid-gap: 1rem;
+    grid-template-columns: repeat(2, 1fr);
+    overflow-y: auto;
+    height: fit-content;
+  }
+
+
+  @media (max-width: 1024px) {
+    .main {
+      display: none;
+    }
+    .left {
+      width: 100%;       
+    }
+  }
+ */

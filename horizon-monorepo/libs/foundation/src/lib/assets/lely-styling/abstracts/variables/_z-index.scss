@@ -1,0 +1,24 @@
+$zindex-main: 1;
+$zindex-sidebar: $zindex-main + 1;
+$zindex-searchbar: 4;
+$zindex-searchbar-overlay: $zindex-searchbar + 1;
+
+// Taken from global/z-index
+$zindex-base: 22;
+$zindex-actionbar: $zindex-base;
+$zindex-irisbtn: $zindex-base;
+$zindex-iriscontainer: $zindex-base;
+$zindex-filterbar: 10;
+
+$zindex-sidebar: 30; // higher order then zindex-overlay
+$zindex-sidebar-opened: calc(#{$zindex-sidebar} + 1);
+
+$zindex-dropdownmenu: 11;
+$zindex-expandlist: 0; //$zindex-dropdownmenu - 1;
+
+$zindex-notificationbar: $zindex-sidebar + 1;
+$zindex-content-navigator: $zindex-base + 1;
+
+$zindex-collapsed: $zindex-base;
+$zindex-overlay: 22;
+$zindex-mainactionbar: 23;

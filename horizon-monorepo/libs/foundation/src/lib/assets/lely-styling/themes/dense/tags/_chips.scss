@@ -1,0 +1,20 @@
+@use "../../../abstracts/" as *;
+
+@include selector-theme-dense {
+    .chip {
+        @include text-size(md);
+
+        padding: 0;
+        padding-left: token-spacing(xs);
+        padding-right: token-spacing(2xs);
+        height: auto;
+
+        @include selector-lely-icon {
+            height: 20px;
+        }
+
+        &:has(input[type="checkbox"]) {
+            padding-right: token-spacing(xs);
+        }
+    }
+}

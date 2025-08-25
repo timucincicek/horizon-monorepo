@@ -1,0 +1,73 @@
+@use "../abstracts/" as *;
+
+.notification-bar {
+    position: fixed;
+    display: inline-flex;
+    top: 60px;
+    left: 0;
+    min-height: 40px;
+    width: 100%;
+
+    background-color: var(--theme-background-success);
+    color: var(--theme-text-success);
+
+    transition: opacity 0.6s;
+    align-content: center;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px 20px;
+    z-index: 1; /* important for login page */
+
+    .notification-text {
+        @include text-size(md);
+        font-style: normal;
+        font-weight: $font-weight-regular;
+        text-align: center;
+        padding: spacing(3) spacing(12);
+        @include media-breakpoint-up(sm) {
+            max-width: 80%;
+        }
+    }
+
+    .closebtn {
+        position: absolute;
+        right: 0px;
+        top: 0px;
+        display: inline-flex;
+        height: 40px;
+        min-width: 40px;
+        font-size: 27px;
+
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        .lely-icon-close {
+            color: $color-white-100;
+            font-size: 18px;
+            margin: 0px;
+        }
+    }
+
+    &.success {
+        background-color: var(--theme-background-success);
+        color: var(--theme-text-success);
+    }
+
+    &.warning {
+        background-color: var(--theme-background-warning);
+        color: var(--theme-text-warning);
+    }
+
+    &.critical,
+    &.error {
+        background-color: var(--theme-background-error);
+        color: var(--theme-text-error);
+    }
+
+    &.info,
+    &.advice {
+        background-color: var(--theme-background-advice);
+        color: var(--theme-text-advice);
+    }
+}

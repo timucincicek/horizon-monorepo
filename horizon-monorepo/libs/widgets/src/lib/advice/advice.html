@@ -1,0 +1,9 @@
+<widget title="Advices" [icon]="Icon.Information" [count]="totalCount()">
+    <div class="tile-grid">
+        @for(advice of adviceItems(); track $index){
+        <lely-tile [icon]="advice.icon" [title]="advice.label" [count]="advice.count" badgeType="advice"
+            (tileClick)="onTileClicked(advice)" />
+        }
+    </div>
+</widget>
+

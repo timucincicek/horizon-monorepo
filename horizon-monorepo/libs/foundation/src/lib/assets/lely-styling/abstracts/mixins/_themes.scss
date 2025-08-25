@@ -1,0 +1,5 @@
+@mixin selector-theme-dense {
+    .ui--dense {
+        @content;
+    }
+}

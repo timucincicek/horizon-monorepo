@@ -1,0 +1,19 @@
+ <div class="container--full-height">
+ <div class="flex__container">
+  <div class="left">
+    @for(widget of leftWidgets(); track widget.Id){
+      @if(componentMap[widget.WidgetType]){
+          <ng-container *ngComponentOutlet="(componentMap[widget.WidgetType]);injector: createInjector(widget)" />
+      }
+      }
+  </div>
+
+  <div class="main-section">
+    @for(widget of mainWidgets(); track widget.Id){
+      @if(componentMap[widget.WidgetType]){
+          <ng-container *ngComponentOutlet="(componentMap[widget.WidgetType]);injector: createInjector(widget)" />
+      }
+      }
+  </div>
+ </div>
+</div>

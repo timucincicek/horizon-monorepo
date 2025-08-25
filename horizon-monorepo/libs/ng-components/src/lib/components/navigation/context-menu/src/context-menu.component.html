@@ -1,0 +1,21 @@
+<ul class="context-menu">
+  <li>
+    <a [routerLink]="root.routerLink" class="context-menu-item root-link">
+      {{ root.label }}
+    </a>
+  </li>
+  @if (context) {
+  <li>
+    <a [routerLink]="context.routerLink" class="context-menu-item context-link">
+      {{ context.label }}
+    </a>
+  </li>
+  @for (item of context.children; track item.routerLink) {
+  <li>
+    <a [routerLink]="item.routerLink" class="context-menu-item context-link" routerLinkActive="active">
+      {{ item.label }}
+    </a>
+  </li>
+  }
+  }
+</ul>

@@ -1,0 +1,141 @@
+@use '../abstracts/' as *;
+
+
+.sidebar__wrapper {
+  height: 100%;
+  width: auto;
+
+  @include media-breakpoint-up(sm) {
+    float: left;
+    min-height: 1px; // 1px -> to actually render the otherwise empty div
+    min-width: $navbar-width;
+  }
+}
+
+.sidebar {
+  // mobile - bottom, ~60px high
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  height: $mobile-navbar-height;
+  overflow: visible;
+  transition: $transition-slow;
+  width: 100%;
+  z-index: $zindex-sidebar;
+
+  // Non-mobile version: has a .collapsed class for toggle in-out
+  @include media-breakpoint-up(sm) {
+    top: 0;
+    height: 100vh;
+    width: $navbar-width-expanded;
+
+    &.collapsed {
+      width: $navbar-width;
+    }
+  }
+
+  // URL text decoration
+  a,
+  a:hover {
+    text-decoration: none;
+  }
+
+  // .sidebar--fixed
+  &--fixed {
+    @include media-breakpoint-up(sm) {
+      top: $navbar-top-offset;
+      height: calc(100vh - #{$navbar-top-offset});
+    }
+  }
+
+  // .sidebar__body -> <nav> containing the <ul> nav links
+  &__body {
+    // properties for all nav variants
+    display: flex;
+    background-color: var(--theme-navigation-background);
+    overflow: hidden;
+    height: 100%;
+
+    // mobile specific properties
+    border-radius: $border-radius-md $border-radius-md 0 0;
+    flex-direction: row;
+    justify-content: space-between;
+
+    @include media-breakpoint-up(sm) {
+      border-radius: 0 $border-radius-md 0 0;
+      flex-direction: column;
+    }
+  }
+
+  // <ul> .sidebar__navlist
+  &__navlist {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+
+    @include media-breakpoint-up(sm) {
+      display: inline-block;
+    }
+  }
+
+  // <li> .sidebar__navitem
+  &__navitem {
+    flex: 1;
+  }
+
+  // <a>, <button> .sidebar__navbtn
+  &__navbtn {
+    // Positioning/Alignment
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    // Size
+    gap: spacing(2);
+    min-height: $mobile-navbar-height;
+    height: 100%;
+    // Typography
+    @include text-size(xs);
+    font-weight: $font-weight-bold;
+    // Visuals
+    background-color: var(--theme-navigation-background);
+    color: var(--theme-navigation-text);
+    transition: $transition-slow;
+
+    // Non-mobile adjustments
+    @include media-breakpoint-up(sm) {
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: spacing(4);
+      padding-left: spacing(5);
+      @include text-size(md);
+    }
+
+    // State changes
+    &:active,
+    &.active,
+    &:hover,
+    &:focus {
+      color: var(--theme-navigation-text);
+      background-color: var(--theme-navigation-state);
+    }
+
+    // .sidebar__navbtn > i[class=lely-icon-...]
+    >i[class^=lely-icon-] {
+      color: var(--theme-navigation-icon);
+      height: 24px;
+
+      &:before {
+        line-height: 24px;
+      }
+    }
+  }
+
+  &__navtoggle {
+    border-radius: 0;
+    white-space: nowrap;
+    width: 100%;
+  }
+}

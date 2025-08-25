@@ -1,0 +1,82 @@
+@use "../../../abstracts/" as *;
+
+.form__control {
+    input[type="time"] {
+        background: none;
+        cursor: pointer;
+        text-align: left;
+
+        &::-internal-datetime-container {
+            background: none;
+            width: 100%;
+        }
+
+        &::-webkit-datetime-edit {
+            background: none;
+        }
+
+        &::-webkit-date-and-time-value {
+            text-align: left;
+        }
+
+        &::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            background: none;
+            border: $border-width-base solid transparent;
+            border-radius: $border-radius-sm;
+            padding: spacing(2);
+            position: absolute;
+            right: 5px;
+            top: 11px;
+            transition: 0.2s;
+
+            &:hover {
+                background: var(--theme-background-secondary-hover);
+            }
+        }
+
+        &::after {
+            @include lely-icon(clock);
+            @include text-size(xl);
+
+            top: 14px;
+            height: 20px;
+            width: 20px;
+        }
+    }
+
+    &-top:has(input[type="time"]) {
+        height: $form-control-height;
+    }
+
+    // "empty" class variant, with different name due to "input" receiving so many rules from "empty" already
+    &--empty:has(input[type="time"]) {
+        label {
+            @extend %empty-input-active-label;
+        }
+
+        input[type="time"] {
+            color: var(--theme-background-secondary-default);
+
+            &:before {
+                content: "hh:mm";
+                color: var(--theme-text-subtle);
+                font-size: 14px;
+                padding-top: 2px;
+                opacity: 1;
+                position: absolute;
+                transition: $transition-fast;
+            }
+
+            &:active,
+            &:focus,
+            &:focus-within {
+                color: var(--theme-text-default);
+                
+                &:before {
+                    opacity: 0;
+                }
+            }
+        }
+    }
+}

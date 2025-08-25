@@ -1,0 +1,12 @@
+// MODIFIERS: small classes that overrule a single, tiny thing.
+// Example: '.color-red-50' - which applies only the primary colour red to text.
+
+@forward 'background';
+
+@forward './text/';
+
+// color, display, spacing should be loaded as late as possible,
+// to overrule rules from i.e. Text, Heading above.
+@forward 'color';
+@forward 'display';
+@forward 'spacing';

@@ -1,0 +1,80 @@
+@use "sass:list";
+@use "sass:map";
+
+// SORT MAP BY VALUES
+//
+// Accepts: MAP variable, such as:
+// $spacing: (
+//   16xl: 80px,
+//   15xl, 76px,
+// ..
+// );
+// 
+// RETURNS: MAP variable, sorted ASC or DESC (ASC default)
+
+@function map-sort-by-value($-map, $-direction: "ASC") {
+
+    @if $-direction != "ASC" and $-direction != "DESC" {
+        @error "map-sort-by-value requires direction to be ASC or DESC, #{$-direction} as provided instead.";
+    }
+
+    // Step 1: transform provided map to zipped list
+    $-keys: ();
+    $-values: ();
+
+    @each $-key, $-value in $-map {
+        $-keys: list.append($-keys, $-key);
+        $-values: list.append($-values, $-value);
+    }
+
+    // zip the two maps into a list/array:
+    // IN:   (16xl: 80px, 15xl: 76px)
+    // OUT:  (16xl 80px, 15xl 76px)
+    $-list: list.zip($-keys, $-values);
+
+    // Step 2: Iterate over zipped list, grabbing the smallest/largest values/pairs
+    // and slowly move the key/value pairs to a new sorted map
+    $-sortedMap: ();
+
+    @while list.length($-list) > 0 {
+
+        // 2.1: Find smallest/largest pair in the (remaining) list by value:
+        $-targetPair: list.nth($-list, 1);
+
+        @each $-pair in $-list {
+            $-value: list.nth($-pair, 2);
+            $-targetValue: list.nth($-targetPair, 2);
+
+            // 2.1.1 : find ASC (smallest) or DESC (largest) pair
+            @if $-direction == "ASC" and $-value < $-targetValue {
+                $-targetPair: $-pair;
+
+            } @else if $-direction == "DESC" and $-value > $-targetValue {
+                $-targetPair: $-pair;
+            }
+
+        }
+
+        // 2.2: Add the smallest/largest pair to the new Sorted Map
+        $-key: list.nth($-targetPair, 1);
+        $-value: list.nth($-targetPair, 2);
+        $-sortedMap: map.merge($-sortedMap, ($-key: $-value));
+
+        // 2.3: Remove smallest/largest pair from (remaining) list:
+        $-newList: ();
+        $-index: list.index($-list, $-targetPair);
+
+        // .. by (re)creating a list -without- the smallest pair.
+        @for $i from 1 through list.length($-list) {
+            @if $i != $-index {
+                $-newList: list.append($-newList, list.nth($-list, $i), "space");
+            }
+        }
+
+        // 2.4: Apply List changes, ending or repeating the loop.
+        $-list: $-newList;
+    }
+
+    // Step 3: return new Sorted Map.
+    @return $-sortedMap;
+}

@@ -1,0 +1,28 @@
+@if (isDense()) {
+  <section class="ui--dense">
+    <ng-container *ngTemplateOutlet="buttonContent"></ng-container>
+  </section>
+} @else {
+  <ng-container *ngTemplateOutlet="buttonContent"></ng-container>
+}
+
+<ng-template #buttonContent>
+  <button
+    type="button"
+    class="button"
+    [disabled]="isDisabled()"
+    [ngClass]="classList()"
+  >
+    @if (showLeading()) {
+      <lely-icon [icon]="icon()" />
+    }
+
+    @if (showLabel()) {
+      <span>{{ label() }}</span>
+    }
+
+    @if (showTrailing()) {
+      <lely-icon [icon]="icon()" />
+    }
+  </button>
+</ng-template>

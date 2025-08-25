@@ -1,0 +1,37 @@
+@use '../abstracts/' as *;
+
+// generates a group of classes, formatted as ".d-<type>"
+// such as d-block for Display: Block, d-none for display: none
+// 
+// variants for each relevant breakpoint/media-query are generated as well:
+// i.e. d-sm-none, d-lg-flex..
+
+$-display-types: (
+    inline,
+    contents,
+    block,
+    flex,
+    grid,
+    inline-block,
+    inline-flex,
+    inline-grid,
+    inherit,
+    initial,
+    none
+);
+
+.d {
+
+    // create a class for each display type, as defined above.
+    // i.e. .d-block, .d-grid, .d-inline-block..
+    @include generate-for-each-media {
+        @each $-name in $-display-types {
+
+            &-#{$-name} {
+                display: $-name;
+            }
+        }
+
+    }
+
+}

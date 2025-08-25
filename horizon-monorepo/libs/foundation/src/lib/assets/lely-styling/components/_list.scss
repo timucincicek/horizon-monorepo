@@ -1,0 +1,44 @@
+@use "../abstracts/" as *;
+
+.list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    &-item{
+        display: flex;
+        align-items: center;
+        padding: 0.5rem 1rem;
+        padding: token-spacing(md) token-spacing(sm) token-spacing(md) token-spacing(md);
+        border-bottom: $border-width-base solid var(--theme-border-subtle);
+        @include text-size(md);
+    
+        &--advice {
+            border-left: 4px solid var(--theme-background-advice);
+        }
+        &--warning {
+            border-left: 4px solid var(--theme-background-warning);
+        }
+        &--context {
+            border-left: 4px solid $color-purple-60;
+        }
+        &--success {
+            border-left: 4px solid var(--theme-background-success);
+        }
+        &--error {
+            border-left: 4px solid var(--theme-background-error);
+        }
+    
+        &-content {
+            flex: 1;
+        }
+    
+        &-actions {
+            display: flex;
+            align-items: center;
+            margin-left: token-spacing(sm);
+            /*      > *:not(:last-child) {
+                margin-right: 0.5rem;
+            } */
+        }
+    }
+}

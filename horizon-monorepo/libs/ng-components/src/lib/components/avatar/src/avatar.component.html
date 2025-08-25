@@ -1,0 +1,11 @@
+@if (image) {
+  <img [src]="image" alt="Avatar image" loading="lazy">
+}
+
+@if (icon && !image) {
+  <i class="lely-icon-{{icon}}"></i>
+}
+
+@if (initials && !(icon || image)) {
+  <span>{{initials}}</span>
+}

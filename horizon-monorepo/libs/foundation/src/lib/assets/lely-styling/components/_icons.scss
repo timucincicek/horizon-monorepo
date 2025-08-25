@@ -1,0 +1,63 @@
+@use "../abstracts/" as *;
+
+$-icon-size: 24px;
+$-icon-size-small: 20px;
+$-icon-spacing: 5px;
+
+svg.icon {
+  fill: var(--theme-form-icon); //currentColor;
+  display: inline-block;
+  height: $-icon-size;
+  width: $-icon-size;
+  position: relative;
+}
+
+.icon-container {
+  display: inline;
+  i[class^="lely-icon-"],
+  i[class*="lely-icon-"] {
+    padding-right: $-icon-spacing;
+    margin-right: 10px;
+    border-right: 1px solid $color-neutral-80;
+  }
+}
+
+i[class^="lely-icon-"],
+i[class*=" lely-icon-"] {
+  color: var(--theme-text-subtle);
+  max-height: $-icon-size;
+  &::before {
+    font-size: $-icon-size;
+    line-height: unset;
+  }
+  &.lely-icon--small {
+    max-height: $-icon-size-small;
+    &::before {
+      font-size: $-icon-size-small;
+    }
+  }
+  &.lely-icon--inverted {
+    color: var(--theme-text-light);
+  }
+}
+
+i[class^="lely-icon-triangle"],
+i[class*="lely-icon-triangle"] {
+  font-size: 7px;
+}
+
+i[class^="lely-icon-dots-horizontal"],
+i[class*="lely-icon-dots-horizontal"] {
+  font-size: 4px;
+}
+
+i[class^="lely-icon-"][tooltipclass],
+i[class*=" lely-icon-"][tooltipclass] {
+  cursor: pointer;
+}
+
+lely-icon {
+  display: inline-flex;
+  align-items: center;
+  margin: auto; /*Vertical Center align icons*/
+}

@@ -1,0 +1,55 @@
+@use "../abstracts/" as *;
+
+.divider {
+    background-color: var(--theme-border-default);
+    border-radius: 4px;
+    display: flex;
+    align-self: stretch;
+    &--vertical {
+        margin: 0 token-spacing(sm);
+        width: 1px;
+        &--1 {
+            width: 1px;
+        }
+        &--2 {
+            width: 2px;
+        }
+        &--3 {
+            width: 3px;
+        }
+    }
+}
+
+// Horizontal
+hr.divider {
+    border: 0;
+    // border-top: 1px solid var(--theme-border-default);
+    height: 1px;
+    width: 100%;
+
+    &--1 {
+        height: 1px;
+    }
+    &--2 {
+        height: 2px;
+    }
+    &--3 {
+        height: 3px;
+    }
+}
+
+.divider
+
+// Vertical
+span.divider {
+    width: 1px;
+    &--1 {
+        width: 1px;
+    }
+    &--2 {
+        width: 2px;
+    }
+    &--3 {
+        width: 3px;
+    }
+}

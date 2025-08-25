@@ -1,0 +1,35 @@
+@use 'sass:map';
+
+// Flex
+$flex-columns: 12;
+$flex-directions: (row, column, row-reverse, column-reverse);
+$flex-layout-modifiers: (
+  start: flex-start,
+  end: flex-end,
+  center: center,
+  between: space-between,
+  around: space-around,
+  stretch: stretch
+);
+$flex-wrap-modifiers: (
+  wrap, nowrap, wrap-reverse
+);
+
+// navbar (OLD, but still follow the actual UX rules and thus not deleted)
+$navbar-width: 60px;
+$navbar-width-expanded: 213px;
+$navbar-offset: 12px + $navbar-width;
+
+$navbar-top-offset: 80px;
+
+$mobile-navbar-height: $navbar-width;
+$mobile-navbar-offset: ($mobile-navbar-height + 12px);
+
+// Grid
+$grid-breakpoints: (
+  xs: 0,
+  sm: 577px,
+  md: 1280px,
+  lg: 1440px,
+  xl: 1640px,
+);

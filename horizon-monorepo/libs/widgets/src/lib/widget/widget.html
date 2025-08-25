@@ -1,0 +1,22 @@
+<lely-card>
+    <header class="card__header">
+        <div class="card__header-title">
+            <lely-icon [icon]="icon" size="sm"></lely-icon>
+            <lely-divider orientation="vertical" />
+            <!-- <span class="card__divider"></span> -->
+            <div class="card__title">
+                <strong class="card__title">{{title}}</strong>
+                @if(count()){
+                <span class="card__count">({{count()}})</span>
+                }
+            </div>
+        </div>
+        <div class="card__header-action">
+            <lely-button variant="tertiary" [isDense]="true" [iconLeading]="true" [iconOnly]="true"
+                [icon]="Icon.More_Horizontal" />
+        </div>
+    </header>
+    <div class="card__body">
+        <ng-content />
+    </div>
+</lely-card>

@@ -1,0 +1,27 @@
+<lely-sidebar--user-menu  />
+<section id="application-navigation">
+  <lely-divider [inverse]="true" [weight]="1" />
+  <lely-sidebar-link
+    *ngFor="let item of navigationItems"
+    [label]="item.label"
+    [leadingIcon]="item.leadingIcon"
+    [trailingIcon]="item.trailingIcon"
+    [routerLink]="item.routerLink"
+  />
+  <lely-divider [inverse]="true" [weight]="1" />
+</section>
+<section id="application-controls">
+  <lely-divider [inverse]="true" [weight]="1" />
+  <lely-sidebar-link
+    *ngFor="let item of navigationControls"
+    [label]="item.label"
+    [leadingIcon]="item.leadingIcon"
+    [trailingIcon]="item.trailingIcon"
+  />
+  <lely-sidebar-link
+    [leadingIcon]="collapsed ? Icons.Chevron_Right : Icons.Chevron_Left"
+    [hideLabel]="collapsed"
+    (click)="toggleCollapse()"
+    class="sidebar-collapse-control"
+    label="Collapse"/>
+</section>

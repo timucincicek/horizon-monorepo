@@ -1,0 +1,46 @@
+@use '../abstracts/' as *;
+
+.flex {
+    &__container {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+
+        @include media-breakpoint-up(sm) {
+            flex-direction: row;
+        }
+    }
+
+    &__col {
+        flex: 1;
+    }
+
+    &__col- {
+        @include generate-for-each-media {
+
+            @include flex-column-classes;
+
+        }
+    }
+
+    // generate direction classes:
+    //      .flex--row
+    //      .flex--column
+    //      .flex-md--column ..
+
+    // .flex { ..
+    @include generate-for-each-media {
+        @include flex-direction-classes;
+    }
+
+    // generate (other) layout classes,
+    // such as .flex--justify-content-center,
+    //          .flex-md--align-content-start..
+
+    // ".flex { ..
+    @include generate-for-each-media {
+        @include flex-layout-classes;
+    }
+
+
+}

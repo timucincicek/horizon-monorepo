@@ -1,0 +1,52 @@
+@use '../abstracts/' as *;
+
+.label {
+    position: relative;
+    display: inline-block;
+    min-width: 25px;
+    min-height: 5px;
+    max-height: 14px;
+    background: $color-neutral-99;
+    color: $color-neutral-10;
+    font-weight: $font-weight-bold;
+    font-size: 10px;
+    line-height: 14px;
+    letter-spacing: 1.66667px;
+    text-transform: uppercase;
+    border-radius: $border-radius-md;
+    padding: 0 6px;
+    border:1px solid $color-neutral-80;
+
+    &:empty {
+        display: block;
+        width: 25px;
+    }
+
+    &--success {
+        border:0;
+        background: $color-success-50;
+        color: $color-white-100;
+    }
+
+    &--warning {
+        border:0;
+        background: $color-warning-50;
+        color: $color-white-100;
+    }
+
+    &--critical {
+        border:0;
+        background: $color-error-50;
+        color: $color-white-100;
+    }
+
+    &--advice {
+        border:0;
+        background: $color-yellow-80;
+        color: $color-neutral-10;
+    }
+}
+lely-label{
+    display: flex;
+    align-items: center;
+}  

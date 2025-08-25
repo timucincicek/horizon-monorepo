@@ -1,0 +1,9 @@
+@use "../../../abstracts/" as *;
+
+@include selector-theme-dense {
+    .tag {
+        @include text-size(md);
+        padding: 0 token-spacing(xs);
+        gap: token-spacing(2xs);
+    }
+}

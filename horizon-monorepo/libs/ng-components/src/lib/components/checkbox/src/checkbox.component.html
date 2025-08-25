@@ -1,0 +1,7 @@
+<section [ngClass]="{'ui--dense':isDense}" (click)="onSectionClick()">
+    <div class="form__checkbox" [ngClass]="{'form__checkbox--partial':isPartial}">
+        <input [disabled]="isDisabled" [checked]="isChecked" [id]="id" type="checkbox"
+            (click)="$event.stopPropagation()" />
+        <label [for]="id">{{label}}</label>
+    </div>
+</section> 

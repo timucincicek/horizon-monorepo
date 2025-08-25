@@ -1,0 +1,41 @@
+@use "sass:map";
+@use "../abstracts/index" as abstracts;
+@use "../vendors/index" as vendors;
+@use "../abstracts" as *;
+
+.left {
+    flex-shrink: 0;
+    padding: token-spacing(xs);
+    overflow-y: auto;
+    display: grid;
+    min-width: 340px;
+    row-gap: token-spacing(sm);
+    grid-template-columns: 1fr;
+    height: fit-content;
+}
+
+.main-section {
+    flex: 1;
+    padding: token-spacing(xs);
+    display: grid;
+    grid-gap: token-spacing(sm);
+    grid-template-columns: repeat(2, 1fr);
+    overflow-y: auto;
+    height: fit-content;
+}
+
+@include abstracts.respond(md) {
+    .main-section {
+        display: none;
+    }
+    .left {
+        width: 100%;
+    }
+}
+
+
+@include abstracts.respond(md) {
+    .main-section {
+        grid-template-columns: 1fr;
+    }
+}

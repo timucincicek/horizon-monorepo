@@ -1,0 +1,77 @@
+@use "../../abstracts/" as *;
+
+$-whitelisted-input-types: ("text", "password", "number", "search");
+$-whitelisted-non-input-elements: (textarea, select);
+
+.form__control {
+    &.form__control--empty {
+        textarea,
+        select {
+            @extend %empty-input-body;
+        }
+
+        select {
+            color: var(--theme-text-subtle);
+            padding-top: 14px;
+        }
+
+        textarea {
+            margin-top: spacing(4);
+        }
+
+        @each $-type in $-whitelisted-input-types {
+            input[type="#{$-type}"] {
+                @extend %empty-input-body;
+                @extend %empty-input-specific-body;
+            }
+        }
+
+        @each $-type in $-whitelisted-input-types {
+            &:has(input[type="#{$-type}"]) label {
+                @extend %empty-input-label;
+                @extend %empty-input-specific-label;
+            }
+        }
+
+        &:has(select),
+        &:has(textarea) {
+            label {
+                @extend %empty-input-label;
+                padding-top: spacing(2);
+                padding-bottom: spacing(2);
+                position: absolute;
+                z-index: 2;
+            }
+        }
+
+        &:has(textarea) {
+            label {
+                width: 87%;
+            }
+        }
+
+        &:not(:has(input:disabled)):not(:has(textarea:disabled)):not(:has(select:disabled)):not(:has(.disabled)) {
+
+            &:focus,
+            &:active,
+            &:focus-within,
+            &:has(:active) {
+                label {
+                    @extend %empty-input-active-label;
+                }
+
+                @each $-type in $-whitelisted-input-types {
+                    input[type="#{$-type}"] {
+                        @extend %empty-input-active-body;
+                        @extend %empty-input-specific-active-body;
+                    }
+                }
+
+                textarea,
+                select {
+                    @extend %empty-input-active-body;
+                }
+            }
+        }
+    }
+}

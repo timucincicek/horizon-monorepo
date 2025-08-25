@@ -1,0 +1,53 @@
+@use "../../../abstracts/" as *;
+
+.chip {
+    &[inverse],
+    &--inverse {
+        background: var(--theme-background-secondary-inverted-default);
+        color: var(--theme-text-light);
+        border-color: transparent;
+
+        @include selector-lely-icon {
+            color: var(--theme-text-light);
+        }
+
+        &:hover {
+            background: var(--theme-background-secondary-inverted-hover);
+        }
+
+        &:focus,
+        &:focus-visible {
+            outline-color: var(--theme-border-light);
+        }
+
+        &[disabled],
+        &:disabled,
+        &:has(:disabled),
+        &:has([disabled]) {
+            background: var(--theme-background-secondary-inverted-default);
+        }
+
+        // Selectable (ACTIVE) variant
+        &:has(input[type="checkbox"]) {
+            &:focus-visible,
+            &:focus-within {
+                outline-color: var(--theme-border-light);
+            }
+        }
+
+        &:has(input[type="checkbox"]:checked) {
+            background: var(--theme-background-primary-inverted-default);
+
+            &:hover {
+                background: var(--theme-background-primary-inverted-hover);
+            }
+
+            &[disabled],
+            &:disabled,
+            &:has(:disabled),
+            &:has([disabled]) {
+                background: var(--theme-background-primary-inverted-default);
+            }
+        }
+    }
+}

@@ -1,0 +1,102 @@
+@use "../../../abstracts/" as *;
+
+$-toggle-base: 24px;
+$-toggle-width: $-toggle-base * 2;
+
+$-dot-base: 20px;
+$-dot-offset: 2px;
+
+.form__toggle {
+    display: flex;
+    align-items: center;
+    position: relative;
+    justify-content: flex-end;
+    padding: token-spacing(md) 0;
+
+    &--text-left {
+        justify-content: flex-start;
+    }
+
+    label {
+        @include text-size(base);
+        color: var(--theme-text-default);
+        cursor: pointer;
+        user-select: none;
+
+        // Combine the GAP and TOGGLE WIDTH manually to create the whitespace for the psuedo element to overlay.
+        padding-right: calc(#{token-spacing(sm)} + #{$-toggle-width});
+
+        &:before,
+        &:after {
+            content: "";
+            position: absolute;
+            transition: $transition-mid;
+            border-radius: $-toggle-base;
+
+            border: $border-width-base solid var(--theme-border-default);
+        }
+
+        &:before {
+            background-color: var(--theme-background-secondary-default);
+            height: $-toggle-base;
+            width: $-toggle-width;
+            right: 0;
+        }
+
+        &:after {
+            background-color: var(--theme-background-light);
+
+            height: $-dot-base;
+            width: $-dot-base;
+            margin: $-dot-offset;
+
+            right: $-toggle-base;
+        }
+
+        &:hover:before {
+                background-color: var(--theme-background-secondary-hover);
+                border-color: var(--theme-border-hover);
+        }
+    }
+
+    input[type="checkbox"] {
+        @include screen-reader-text;
+
+        &:checked ~ label {
+            &:before {
+                background: var(--theme-background-brand-primary);
+                // border-color: transparent;
+                border: 0;
+            }
+
+            &:after {
+                border: 0;
+                right: 0;
+                right: 0.5px;
+            }
+
+            &:hover:before {
+                background: var(--theme-background-primary-hover);
+            }
+        }
+
+        &:focus-visible {
+            ~ label:before {
+                outline: $border-width-lg solid;
+                outline-color: var(--theme-border-focus);
+                border-color: var(--theme-border-focus);
+            }
+        }
+
+        @include is-disabled {
+            ~ label {
+                cursor: not-allowed;
+
+                &:before,
+                &:after {
+                    opacity: $opacity-token-lg;
+                }
+            }
+        }
+    }
+}

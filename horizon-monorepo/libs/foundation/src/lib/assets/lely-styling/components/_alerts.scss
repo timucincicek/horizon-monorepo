@@ -1,0 +1,105 @@
+@use "../abstracts/" as *;
+@use "sass:color";
+
+$-alert-height: 52px;
+
+.alert {
+    @include text-size(base);
+
+    display: flex;
+    flex-flow: wrap;
+    border-radius: $border-radius-md;
+    padding: 10px 20px;
+    letter-spacing: 0;
+    margin-bottom: 25px;
+    align-items: center;
+    min-height: $-alert-height;
+    font-weight: $font-weight-regular;
+    @include media-breakpoint-up(md) {
+        flex-flow: nowrap;
+    }
+
+    .btn {
+        height: 30px;
+        line-height: 30px;
+    }
+
+    a {
+        text-decoration: underline;
+        &:active,
+        &:focus {
+            text-decoration: none;
+        }
+        @include media-breakpoint-up(md) {
+            &:hover {
+                text-decoration: none;
+            }
+        }
+    }
+    &-body {
+        display: flex;
+        flex-wrap: wrap;
+        > i[class^="lely-icon-"],
+        > i[class*="lely-icon-"] {
+            margin-right: 10px;
+            align-self: start;
+            transform: translateY(2px);
+        }
+    }
+    &-buttons {
+        margin-left: auto;
+        display: flex;
+        margin-top: 30px;
+        @include media-breakpoint-up(md) {
+            margin-top: 0;
+        }
+    }
+    alert-buttons {
+        display: flex;
+    }
+    &-info {
+        background-color: #fff4cc;
+        color: $color-neutral-10;
+        border: 1px solid $color-yellow-80;
+        svg {
+            fill: $color-neutral-10;
+        }
+    }
+    &-success {
+        // background-color: lighten($color-success-50, 50%);
+        background-color: color.adjust($color-success-50, $lightness: 50%);
+        color: $color-success-50;
+        border: 1px solid $color-success-50;
+        svg {
+            fill: $color-success-50;
+        }
+    }
+    &-warning {
+        // background-color:lighten($color-warning-50, 50%);
+        background-color: color.adjust($color-warning-50, $lightness: 50%);
+        // color: darken($color-warning-50, 5%);
+        color: color.adjust($color-warning-50, $lightness: -5%);
+        border: 1px solid $color-warning-50;
+        svg {
+            fill: $color-warning-50;
+        }
+    }
+    &-danger {
+        // background-color:lighten($color-error-50, 40%);
+        background-color: color.adjust($color-error-50, $lightness: 50%);
+        color: $color-error-50;
+        border: 1px solid $color-error-50;
+        svg {
+            fill: $color-error-50;
+        }
+    }
+
+    button.close {
+        @include btn-close-banner;
+        .lely-icon-close {
+            line-height: $-alert-height;
+            color: $color-neutral-50;
+            height: inherit;
+        }
+    }
+}

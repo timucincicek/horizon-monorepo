@@ -1,0 +1,110 @@
+@use '../abstracts/' as *;
+
+@forward "@lely/tokens/dist/theme/theme.default.scss";
+@forward "@lely/tokens/dist/theme/theme.dark.scss";
+
+// OLD LIGHT/DARK MODE PRE-TOKEN ERA BELOW: SHOULD BE FULLY REPLACED WITH TOKEN VARS IN THE END.
+html, html[data-theme='light'] {
+  --theme-navigation-background: #{$color-red-50};
+  --theme-navigation-state:      #{$color-red-30};
+  --theme-navigation-state-sec:  #{$color-neutral-90};
+
+  --theme-navigation-text: #{$color-white-100};
+  --theme-navigation-icon: #{$color-white-100};
+
+
+
+  --theme-tab-link-background: #{$color-white-100};
+  --theme-tab-link-border:     #{$color-neutral-80};
+  --theme-tab-link-text:       #{$color-neutral-10};
+  --theme-tab-link-state:      #{$color-neutral-90};
+  --theme-tab-link-on-background: #{$color-red-50};
+  --theme-tab-link-on-state:      #{$color-red-50};
+  --theme-tab-link-on-text:       #{$color-white-100};
+
+  --theme-tab-pills-background: #{$color-white-100};
+  --theme-tab-pills-border:     #{$color-neutral-80};
+  --theme-tab-pills-text:       #{$color-neutral-50};
+  --theme-tab-pills-state:      #{$color-neutral-90};
+  --theme-tab-pills-on-text:    #{$color-neutral-10};
+  --theme-tab-pills-on-background: #{$color-neutral-80};
+
+
+
+  --theme-modal-title-background: #{$color-red-50};
+  --theme-modal-title-text: #{$color-white-100};
+  --theme-modal-background: #{$color-white-100};
+
+  --theme-slider-background: #{$color-neutral-90};
+  --theme-slider-range-background: #{$color-red-50};
+
+  --theme-table-text: #{$color-neutral-10};
+  --theme-table-row-background: #{$color-white-100};
+  --theme-table-static-column: #{$color-white-100};
+
+  --theme-table-state: #{$color-neutral-90};
+  --theme-table-border: #{$color-neutral-80};
+  --theme-table-row-text: #{$color-neutral-10};
+  --theme-table-row-icon: #{$color-neutral-50};
+  --theme-table-sort-active: #{$color-neutral-50};
+  --theme-table-sort-inactive: #{$color-neutral-70};
+
+  --theme-scrollbar-background: #{$color-neutral-90};
+  --theme-scrollbar-handle:     #{$color-neutral-80};
+  --theme-scrollbar-handle-hover: #{$color-neutral-70};
+  --theme-scrollbar-icon:  #{$color-neutral-10};
+}
+
+html[data-theme='dark'] {
+
+  --theme-navigation-background:  #{$color-neutral-20};
+  --theme-navigation-state:       #{$color-neutral-30};
+  --theme-navigation-state-sec:   #{$color-neutral-30};
+  
+  --theme-navigation-text:    #{$color-neutral-90};
+  --theme-navigation-icon:    #{$color-neutral-90};
+
+
+
+  --theme-tab-link-background: #{$color-neutral-30};
+  --theme-tab-link-border:    transparent;
+  --theme-tab-link-text:      #{$color-neutral-90};
+  --theme-tab-link-state:     #{$color-neutral-80};
+  --theme-tab-link-on-background: #{$color-red-50};
+  --theme-tab-link-on-state:      #{$color-red-50};       
+  --theme-tab-link-on-text:       #{$color-white-100};
+
+  --theme-tab-pills-background: #{$color-white-100};
+  --theme-tab-pills-border:     #{$color-neutral-80};
+  --theme-tab-pills-text:       #{$color-neutral-50};
+  --theme-tab-pills-state:      #{$color-neutral-90};
+  --theme-tab-pills-on-text:    #{$color-neutral-10};
+  --theme-tab-pills-on-background: #{$color-neutral-80};
+
+
+
+  --theme-modal-title-background: #{$color-red-50};
+  --theme-modal-title-text: #{$color-white-100};
+  --theme-modal-background: #{$color-white-100};
+
+  --theme-slider-background: #{$color-neutral-70};
+  --theme-slider-range-background: #{$color-red-50};
+
+  --theme-table-text: #{$color-neutral-90};
+  --theme-table-row-background: #{$color-neutral-99};
+  --theme-table-static-column: #{$color-neutral-30};
+  
+  --theme-table-state: #{$color-neutral-90};
+  --theme-table-border: #{$color-neutral-80};
+  --theme-table-row-text: #{$color-neutral-10};
+  --theme-table-row-icon: #{$color-neutral-50};
+  --theme-table-sort-active: #{$color-neutral-50};
+  --theme-table-sort-inactive: #{$color-neutral-70};
+
+  --theme-scrollbar-background: #{$color-neutral-20};
+  --theme-scrollbar-handle:     #{$color-neutral-10};
+  --theme-scrollbar-handle-hover: #{$color-neutral-40};
+  --theme-scrollbar-icon:  #{$color-neutral-90};
+ }
+
+ 

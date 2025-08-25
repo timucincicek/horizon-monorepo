@@ -1,0 +1,122 @@
+@use '../abstracts/' as *;
+
+.loginpage {
+  display: grid;
+  position: relative; 
+  top: 0px;
+  height: 100vh;
+  width: 100vw;
+  background-color: $color-red-50;
+  background-image: url('#{$assetPath}/svg/lely-bg-arrow.svg');
+  background-repeat: no-repeat; 
+  background-size: cover;
+  background-position: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  color: $color-white-100;
+
+  @include media-breakpoint-up(md){ 
+    background-color: unset;
+    background-size: 95vw;
+    background-position: left;
+  }
+
+  &__background {
+    position: absolute;
+    z-index: -1;
+    justify-self: right;
+    height: 100%;
+ 
+  }
+
+  &__logo {
+    content:'';
+    margin-top: 44px;
+    margin-bottom: 13px;
+    height: 58px;
+    width: auto;
+    background-image: url('#{$assetPath}/svg/logo-lely.svg');
+    background-repeat:no-repeat;
+    background-position: center;
+    background-size: 82px;
+    @include media-breakpoint-up(md){  
+      background-position: left;
+      margin-bottom: 23px;
+      height: 83px;
+      background-size: 125px;
+    }
+  }
+
+  &__content {
+    position: relative;
+    top: 0px;
+    left: 0px;
+    padding: 10px;
+    @include media-breakpoint-up(md){  
+      padding-left: 200px;
+      margin-top: 36px;
+    }
+  }
+
+  &-max-width {
+    max-width: 260px;
+  }
+
+  &__title-holder {
+    height: 117px;
+  }
+
+  &__title {
+    text-align: center;
+    @include media-breakpoint-up(md){  
+      text-align: left;
+    }
+  }
+
+  &__title--small {
+    line-height: normal;
+    font-size: larger;
+    text-align: center;
+    @include media-breakpoint-up(md){  
+      text-align: left;
+    }
+  }
+
+  &__form {
+    display: grid;
+    justify-content: center;
+    @include media-breakpoint-up(md) {
+      justify-content: left;
+    }
+
+    .form-group {
+      margin-bottom:18px;
+    }
+  }
+
+  &__txt{
+    position: relative;
+    font-size: 12px;   
+    text-align: center;
+    padding-top:5px;
+    @include media-breakpoint-up(md) {
+      text-align: left;
+      padding-top:0px;
+    }
+  }
+  
+  &__btn {
+    margin-top: 16px;
+    margin-bottom: 5px;
+    @include media-breakpoint-up(md) {
+      width:auto;
+    }
+  }
+
+  &__noacc{
+    justify-content: center;
+    @include media-breakpoint-up(md) {
+       justify-content: left;
+    }
+  }
+}

@@ -1,0 +1,39 @@
+@use '../abstracts' as *;
+
+*:has(> aside.left-aside):has(> main):has(> aside.right-aside) {
+  display: flex;
+  min-height: 100vh;
+  min-width: 100vw;
+
+  main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    .context-menu {
+      flex: 0;
+    }
+
+    .content-container {
+      flex: 1;
+      padding: token-spacing(lg);
+      //60px(sidebar height) + 12(extra padding)
+      padding-top: 72px;
+    }
+  }
+
+  aside.left-aside {
+    -webkit-transition: min-width var(--theme-sidebar-animation-speed) ease-in-out;
+    -moz-transition: min-width var(--theme-sidebar-animation-speed) ease-in-out;
+    -o-transition: min-width var(--theme-sidebar-animation-speed) ease-in-out;
+    transition: min-width var(--theme-sidebar-animation-speed) ease-in-out;
+
+    &:has(.sidebar--collapsed) {
+      min-width: var(--theme-sidebar-collapsed-width);
+    }
+
+    min-width: var(--theme-sidebar-uncollapsed-width);
+
+    flex: 0;
+  }
+}

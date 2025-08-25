@@ -1,0 +1,28 @@
+@use "breakpoints" as bp;
+@use "tokenized-text" as txt;
+@use "../variables/" as *;
+
+@mixin font-smoothing($-value: antialiased) {
+    @if $-value ==antialiased {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-smoothing: antialiased;
+    } @else {
+        -webkit-font-smoothing: subpixel-antialiased;
+        -moz-osx-font-smoothing: auto;
+    }
+}
+
+@mixin truncate-text {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+@mixin truncate-multiline($-lines: 2) {
+    display: -webkit-box;
+    -webkit-line-clamp: $-lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;  
+}

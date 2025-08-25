@@ -1,0 +1,9 @@
+@use "../../../abstracts/" as *;
+
+.form__control input[type="number"] {
+
+    &::-webkit-inner-spin-button {
+        position: relative;
+    }
+
+}

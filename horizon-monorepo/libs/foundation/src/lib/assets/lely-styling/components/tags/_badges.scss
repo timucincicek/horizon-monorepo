@@ -1,0 +1,25 @@
+@use "../../abstracts/" as *;
+
+$-badge-min-size: 16px;
+
+.badge {
+    @include text-size(xs);
+
+    display: inline-flex;
+    border-radius: $border-radius-lg;
+    padding: 0 token-spacing(xs);
+    min-height: $-badge-min-size;
+    min-width: $-badge-min-size;
+    width: fit-content;
+
+    // Empty dot variant
+    &--empty {
+        min-height: $-badge-min-size * 0.5;
+        min-width: $-badge-min-size * 0.5;
+    }
+
+    // Add outline
+    &--outlined {
+        outline: 1.5px solid var(--theme-border-light);
+    }
+}

@@ -1,0 +1,13 @@
+@use '../../variables/' as *;
+@use '../tokenized-text' as txt;
+
+@mixin tag-base {
+    @include txt.font-size-token(xs);
+    font-weight: $font-weight-bold;
+    border-radius: $border-radius-md;
+    box-shadow: none;
+    border: 0;
+    height: auto;
+    min-width: 150px;
+    padding: 0 10px;
+}

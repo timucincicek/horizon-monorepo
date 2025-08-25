@@ -1,0 +1,78 @@
+@mixin is-disabled {
+    &[disabled],
+    &:disabled {
+        @content;
+    }
+}
+
+@mixin is-disabled-checked {
+    &:disabled:checked,
+    &[disabled]:checked {
+        @content;
+    }
+}
+
+@mixin is-readonly {
+    &[readonly] {
+        @content;
+    }
+}
+
+@mixin placeholder {
+
+    &::-webkit-input-placeholder {
+        @content;
+    }
+
+    &:-moz-placeholder {
+        @content;
+    }
+
+    &::-moz-placeholder {
+        @content;
+    }
+
+    &:-ms-input-placeholder {
+        @content;
+    }
+}
+
+//Input autofill mixin to overwrite banana yellow color
+@mixin autofill($background, $color) {
+
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus,
+    &:-webkit-autofill:active {
+        background-color: $background  !important;
+        -webkit-box-shadow: 0 0 0 999px $background inset !important;
+        -webkit-text-fill-color: $color  !important;
+    }
+
+    &:-moz-autofill,
+    &:-moz-autofill:hover,
+    &:-moz-autofill:focus,
+    &:-moz-autofill:active {
+        background-color: $background  !important;
+        -webkit-box-shadow: 0 0 0 999px $background inset !important;
+        -webkit-text-fill-color: $color  !important;
+    }
+
+    &:-o-autofill,
+    &:-o-autofill:hover,
+    &:-o-autofill:focus,
+    &:-o-autofill:active {
+        background-color: $background  !important;
+        -webkit-box-shadow: 0 0 0 999px $background inset !important;
+        -webkit-text-fill-color: $color  !important;
+    }
+
+    &:-khtml-autofill,
+    &:-khtml-autofill:hover,
+    &:-khtml-autofill:focus,
+    &:-khtml-autofill:active {
+        background-color: $background  !important;
+        -webkit-box-shadow: 0 0 0 999px $background inset !important;
+        -webkit-text-fill-color: $color  !important;
+    }
+}

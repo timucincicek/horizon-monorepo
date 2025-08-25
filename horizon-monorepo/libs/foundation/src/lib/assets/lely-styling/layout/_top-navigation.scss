@@ -1,0 +1,153 @@
+@use '../abstracts/' as *;
+
+.top-navigation-fixed-wrapper {
+  height: 60px;
+
+  @include media-breakpoint-up(md) {
+    height: $navbar-top-offset; 
+  }
+
+  .top-navigation {
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+}
+
+.top-navigation {
+  $self: &;
+  display: flex;
+  justify-content: space-between;
+  height: 60px;
+  background: var(--theme-background-light);
+  align-items: center;
+  width: 100%;
+  padding: 0 12px;
+  box-shadow: $box-shadow-md;
+  z-index: 2;
+  border-bottom: 1px solid var(--theme-border-default);
+
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  &__detail {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+
+    .heading {
+      position: relative;
+      top: -1px;
+      margin: 0;
+      flex-direction: column;
+    }
+  }
+
+  lely-input-search {
+    justify-content: center;
+    width: 100%;
+
+    @include media-breakpoint-up(md) {
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  .search-container {
+    justify-content: center;
+    width: 100%;
+
+    @include media-breakpoint-up(sm) {
+      margin: 0 20px;
+      max-width: 433px;
+    }
+
+    @include media-breakpoint-up(md) {
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  &__search {
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    position: relative;
+    top: 1px;
+    width: 24px;
+    height: 24px;
+    text-decoration: none;
+
+    i[class^="lely-icon-"],
+    i[class*="lely-icon-"] {
+      margin-right: 0;
+    }
+  }
+
+  &__logo {
+    height: 25px;
+    display: flex;
+    justify-content: flex-start;
+    text-decoration: none;
+    margin-right: 20px;
+
+    &:active,
+    &:hover,
+    &:focus {
+      text-decoration: none;
+    }
+
+    @include media-breakpoint-up(sm) {
+      margin-right: 0;
+    }
+  }
+
+  &__logotext {
+    text-transform: uppercase;
+    font-size: 16px;
+    color: $color-red-50;
+    font-weight: $font-weight-medium;
+    letter-spacing: 2px;
+  }
+
+  &__linkback {
+    position: relative;
+    display: inline-block;
+    background-image: url("#{$assetPath}/svg/icon-caret-left.svg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    width: 18px;
+    height: 24px;
+  }
+
+  &__btns {
+    display: flex;
+    justify-content: flex-end;
+    align-content: center;
+  }
+
+  &--sub {
+    #{$self}__inner {
+      display: none;
+
+      @include media-breakpoint-up(sm) {
+        display: flex;
+      }
+    }
+
+    #{$self}__detail {
+      display: flex;
+
+      @include media-breakpoint-up(sm) {
+        display: none;
+      }
+    }
+  }
+}

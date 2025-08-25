@@ -1,0 +1,13 @@
+<li class="list-item list-item--{{badgeType()}}">
+    <div class="list-item-content">
+        {{title}}
+    </div>
+    <div class="list-item-actions">
+        @if(count && count > 0){
+        <lely-badge [type]="badgeType()" [count]="count" />
+        }
+        <!--     @if(trailingIcon){
+        <lely-icon [icon]="Icon.Chevron_Right" />
+        } -->
+    </div>
+</li>

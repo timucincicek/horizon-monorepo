@@ -1,0 +1,48 @@
+@use "../abstracts/" as *;
+
+*,
+body {
+  font-family: $font-family-ubuntu;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--theme-background-default);
+  color: var(--theme-text-default);
+
+  @include text-size(base);
+  line-height: initial;
+}
+
+a {
+  background-color: transparent;
+  text-decoration: none;
+  color: var(--theme-text-primary-default);
+
+  &:hover {
+    color: var(--theme-text-primary-hover);
+    text-decoration: underline;
+  }
+
+  &:active {
+    color: var(--theme-text-primary-active);
+    text-decoration: underline;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}

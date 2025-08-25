@@ -1,0 +1,140 @@
+@use "../abstracts/" as *;
+
+// apply reset/defaults to default button element separately
+button {
+    @include button-defaults;
+}
+
+// .button class & variants
+.button {
+    @include button-defaults;
+
+    // vertical alignment for icons
+    @include selector-lely-icon {
+        max-height: 24px;
+    }
+
+    // .button--round
+    &--round {
+        border-radius: $border-radius-4xl;
+    }
+
+    // .button--full
+    &--full {
+        width: 100%;
+    }
+
+    &--icon {
+        padding:0;
+    }
+
+    // .button--primary
+    &--primary {
+        background-color: var(--theme-background-primary-default);
+        color: var(--theme-text-light);
+
+        @include button-state-hover {
+            background: var(--theme-background-primary-hover);
+        }
+
+        @include button-state-active {
+            background: var(--theme-background-primary-active);
+        }
+
+        //.button--primary-inverted
+        // (or)
+        // <button className="button--primary" inverted>
+        @include button-inverted {
+            background-color: var(--theme-background-primary-inverted-default);
+            color: var(--theme-text-light);
+
+            @include button-state-hover {
+                background: var(--theme-background-primary-inverted-hover);
+            }
+
+            @include button-state-active {
+                background: var(--theme-background-primary-inverted-active);
+            }
+
+            &:focus-visible {
+                outline-color: var(--theme-border-light);
+            }
+        }
+    }
+
+    // .button--secondary
+    &--secondary {
+        background-color: var(--theme-background-secondary-default);
+        border: $border-width-base solid var(--theme-border-default);
+        color: var(--theme-text-default);
+
+        @include selector-lely-icon {
+            color: var(--theme-text-subtle);
+        }
+
+        @include button-state-hover {
+            background: var(--theme-background-secondary-hover);
+        }
+
+        @include button-state-active {
+            background: var(--theme-background-secondary-active);
+        }
+
+        @include button-inverted {
+            background-color: var(
+                --theme-background-secondary-inverted-default
+            );
+            color: var(--theme-text-light);
+            border: $border-width-base solid var(--theme-border-light);
+
+            @include selector-lely-icon {
+                color: var(--theme-text-light);
+            }
+
+            @include button-state-hover {
+                background: var(--theme-background-secondary-inverted-hover);
+            }
+
+            @include button-state-active {
+                background: var(--theme-background-secondary-inverted-active);
+            }
+        }
+    }
+
+    // .button--borderless
+    // .button--tertiary
+    &--borderless,
+    &--tertiary {
+        background-color: var(--theme-background-tertiary-default);
+        color: var(--theme-text-default);
+
+        @include selector-lely-icon {
+            color: var(--theme-text-subtle);
+        }
+
+        @include button-state-hover {
+            background: var(--theme-background-tertiary-hover);
+        }
+
+        @include button-state-active {
+            background: var(--theme-background-tertiary-active);
+        }
+
+        @include button-inverted {
+            background-color: var(--theme-background-tertiary-inverted-default);
+            color: var(--theme-text-light);
+
+            @include selector-lely-icon {
+                color: var(--theme-text-light);
+            }
+
+            @include button-state-hover {
+                background: var(--theme-background-tertiary-inverted-hover);
+            }
+
+            @include button-state-active {
+                background: var(--theme-background-tertiary-inverted-active);
+            }
+        }
+    }
+}

@@ -1,0 +1,151 @@
+@use "../abstracts/" as *;
+
+// $-caret-size: 8px;
+
+// 5.66 px? yes, rotating the caret 45degrees (8x8) turned it into a 11.31px block.
+// Reason: 8^2 * 8^2 = 11.31^2 -> 5.66 is the closest we can get to '= 8^2'
+$-caret-size: 5.66px;
+
+// Nudge the caret horizontal/vertical; rotating 45deg knocks it slightly off-centre.
+$-caret-nudge-y: $-caret-size * 0.5;
+$-caret-nudge-x: $-caret-nudge-y * 0.5;
+
+// Regular offsets
+$-tooltip-offset: 8px;
+$-caret-offset: 4px;
+
+.tooltip {
+    position: relative;
+
+    &:before {
+        // Text size/truncate/alignment
+        @include text-size(md);
+        @include truncate-multiline(2);
+        content: attr(aria-label);
+        cursor: initial;
+        text-align: center;
+
+        // Basic styling/markup
+        background-color: var(--theme-background-information);
+        color: var(--theme-text-default-inverted);
+        padding: token-spacing(xs) token-spacing(sm);
+        border-radius: $border-radius-sm;
+
+        // Position/scaling
+        position: absolute;
+        height: fit-content;
+        width: max-content;
+        max-width: 200px;
+
+        // Final display rules
+        display: none;
+        z-index: 1;
+    }
+
+    &:after {
+        content: "";
+        display: none;
+        position: absolute;
+        background-color: var(--theme-background-information);
+        height: $-caret-size;
+        width: $-caret-size;
+        z-index: -1;
+    }
+
+    &:hover,
+    &:focus,
+    &:focus-within,
+    &--visible {
+        &:before {
+            display: -webkit-box;
+        }
+        &:after {
+            display: block;
+        }
+    }
+
+
+    &--top {
+        &:before {
+            transform-origin: top;
+            transform: translate(-50%);
+            bottom: calc(100% + #{$-tooltip-offset});
+            left: 50%;
+        }
+        &:after {
+            transform-origin: top;
+            transform: translate(-50%) rotate(45deg);
+            bottom: calc(100% + #{$-caret-offset});
+            left: calc(50% + #{$-caret-nudge-y});
+        }
+    }
+
+    &--bottom {
+        &:before {
+            transform-origin: bottom;
+            transform: translate(-50%);
+            top: calc(100% + #{$-tooltip-offset});
+            left: 50%;
+        }
+        &:after {
+            transform-origin: bottom;
+            transform: translate(-50%) rotate(45deg);
+            top: calc(100% + #{$-caret-offset});
+            left: calc(50% - #{$-caret-nudge-y});
+        }
+    }
+
+    &--right {
+        &:before {
+            transform-origin: right;
+            transform: translateY(-50%);
+            left: calc(100% + #{$-tooltip-offset});
+            top: 50%;
+        }
+        &:after {
+            transform-origin: right;
+            transform: translateY(-50%) rotate(45deg);
+            left: calc(100% + #{$-caret-offset});
+            top: calc(50% + #{$-caret-nudge-x});
+        }
+    }
+
+    &--left {
+        &:before {
+            transform-origin: left;
+            transform: translateY(-50%);
+            right: calc(100% + #{$-tooltip-offset});
+            top: 50%;
+        }
+        &:after {
+            transform-origin: left;
+            transform: translateY(-50%) rotate(45deg);
+            right: calc(100% + #{$-caret-offset});
+            top: calc(50% - #{$-caret-nudge-x});
+        }
+    }
+
+    &--no-chevron {
+        &:after {
+            opacity: 0;
+            display: none;
+        }
+
+        &.tooltip--top:before {
+            bottom: calc(100% + $-caret-offset);
+        }
+
+        &.tooltip--bottom:before {
+            top: calc(100% + $-caret-offset);
+        }
+
+        &.tooltip--right:before {
+            left: calc(100% + $-caret-offset);
+        }
+
+        &.tooltip--left:before {
+            right: calc(100% + $-caret-offset);
+        }
+    }
+
+}

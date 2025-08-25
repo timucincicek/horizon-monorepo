@@ -1,0 +1,50 @@
+@use '../../abstracts/' as *;
+
+.heading {
+
+    &--10XL {
+        @include text-size(10xl);
+    }
+
+    &--9XL {
+        @include text-size(9xl);
+    }
+
+    &--8XL {
+        @include text-size(8xl);
+    }
+
+    &--7XL {
+        @include text-size(7xl);
+    }
+
+    &--6XL {
+        @include text-size(6xl);
+    }
+
+    &--5XL {
+        @include text-size(5xl);
+    }
+
+    &--4XL {
+        @include text-size(4xl);
+    }
+
+    &--3XL {
+        @include text-size(3xl);
+    }
+
+    &--2XL {
+        @include text-size(2xl);
+    }
+
+    &--XL {
+        @include text-size(xl);
+    }
+
+    &--LG {
+        @include text-size(lg);
+    }
+
+
+}

@@ -1,0 +1,187 @@
+@use "../abstracts/" as *;
+
+// 5.66 px? yes, rotating the caret 45degrees (8x8) turned it into a 11.31px block.
+// Reason: 8^2 * 8^2 = 11.31^2 -> 5.66 is the closest we can get to '= 8^2'
+$-caret-size: 5.66px;
+
+// Nudge the caret horizontal/vertical; rotating 45deg knocks it slightly off-centre.
+$-caret-nudge-y: $-caret-size * 0.5;
+$-caret-nudge-x: $-caret-nudge-y * 0.5;
+
+// Regular offsets
+$-tooltip-offset: 8px;
+$-caret-offset: 4px;
+
+.toggle-tip {
+    @include text-size(md);
+    display: none;
+
+    // grid settings
+    gap: token-spacing(md);
+    grid-template-areas: "tt-header tt-close" "tt-content tt-content" "tt-link tt-link";
+    grid-template-columns: 1fr 24px;
+    grid-template-rows: 24px auto auto;
+
+    // Color/general
+    background-color: var(--theme-background-information);
+    color: var(--theme-text-default-inverted);
+    padding: token-spacing(sm);
+    border-radius: $border-radius-sm;
+
+    // Positioning/scaling
+    position: absolute;
+    height: auto;
+    width: max-content;
+    max-width: 300px;
+    z-index: 3;
+
+    p {
+        @include text-size(md);
+    }
+
+    // Chevron
+    &:after {
+        content: "";
+        display: none;
+        position: absolute;
+        transform: rotate(45deg);
+        background-color: var(--theme-background-information);
+        height: $-caret-size;
+        width: $-caret-size;
+        z-index: -1;
+    }
+
+    &__wrapper {
+        position: relative;
+        z-index: 1;
+    }
+
+    &__header {
+        @include truncate-text;
+        display: inline-flex;
+        align-items: center;
+        font-weight: $font-weight-bold;
+        grid-area: tt-header;
+    }
+
+    &__content {
+        grid-area: tt-content;
+    }
+
+    &__link {
+        @include text-size(base);
+        grid-area: tt-link;
+        color: var(--theme-text-primary-inverted-default);
+
+        &:hover,
+        &:active,
+        &:focus {
+            color: var(--theme-text-primary-inverted-default);
+
+            > span {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    &__close {
+        grid-area: tt-close;
+        padding: 0 token-spacing(xs);
+        gap: token-spacing(xs);
+
+        @include selector-lely-icon {
+            font-size: 20px;
+        }
+    }
+
+    &--visible {
+        display: grid;
+
+        &:after {
+            display: block;
+        }
+    }
+
+    &--top {
+        transform-origin: top;
+        transform: translate(-50%);
+        bottom: calc(100% + #{$-tooltip-offset});
+        left: 50%;
+
+        &:after {
+            left: 50%;
+            bottom: -#{$-caret-nudge-y + 1px};
+        }
+    }
+
+    &--bottom {
+        transform-origin: bottom;
+        transform: translate(-50%);
+        top: calc(100% + #{$-tooltip-offset});
+        left: 50%;
+
+        &:after {
+            left: 50%;
+            top: -#{$-caret-nudge-y};
+        }
+    }
+
+    &--right {
+        transform-origin: right;
+        transform: translateY(-50%);
+        left: calc(100% + #{$-tooltip-offset});
+        top: 50%;
+
+        &:after {
+            top: 50%;
+            left: -#{$-caret-nudge-y};
+        }
+    }
+
+    &--left {
+        transform-origin: left;
+        transform: translateY(-50%);
+        right: calc(100% + #{$-tooltip-offset});
+        top: 50%;
+
+        &:after {
+            top: 50%;
+            right: -#{$-caret-nudge-y * 1.1};
+        }
+    }
+
+    &--no-chevron {
+        &:after {
+            opacity: 0;
+            display: none;
+        }
+
+        // adjust spacing for toggle-tips if chevron/arrow is not present
+        &.toggle-tip--top {
+            bottom: calc(100% + $-caret-offset);
+        }
+
+        &.toggle-tip--bottom {
+            top: calc(100% + $-caret-offset);
+        }
+
+        &.toggle-tip--right {
+            left: calc(100% + $-caret-offset);
+        }
+
+        &.toggle-tip--left {
+            right: calc(100% + $-caret-offset);
+        }
+    }
+}
+
+// Alignment/compatibility with Link component
+a.link.toggle-tip__link {
+    width: fit-content;
+    margin-left: auto;
+
+    &:focus-visible,
+    &:focus {
+        outline-color: var(--theme-border-light);
+    }
+}

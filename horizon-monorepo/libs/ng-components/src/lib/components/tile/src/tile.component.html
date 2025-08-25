@@ -1,0 +1,8 @@
+<div class="tile__accent" role="button" tabindex="0" (click)="tileClick.emit($event)" [ngClass]="accentClass()"></div>
+<div class="tile__badge">
+  <lely-badge [count]="count()" [type]="badgeType()" />
+</div>
+<div class="tile__icon">
+  <lely-icon [icon]="icon()" />
+</div>
+<div class="tile__text">{{title()}}</div>

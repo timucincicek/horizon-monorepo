@@ -1,0 +1,8 @@
+@forward "@lely/icons/mixins";
+
+@mixin selector-lely-icon {
+    i[class^="lely-icon-"],
+    i[class*=" lely-icon-"] {
+        @content;
+    }
+}

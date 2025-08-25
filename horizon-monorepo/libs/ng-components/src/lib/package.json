@@ -1,0 +1,12 @@
+{
+  "name": "@horizon/ng-components",
+  "version": "0.0.10",
+  "peerDependencies": {
+    "@angular/common": ">= 18 < 20",
+    "@angular/core": ">= 18 < 20"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false
+}

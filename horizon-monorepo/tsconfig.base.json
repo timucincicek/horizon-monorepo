@@ -1,0 +1,29 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@horizon-monorepo/ui": ["shared/src/index.ts"],
+      "@horizon/auth": ["libs/auth/src/index.ts"],
+      "@horizon/core": ["libs/core/src/index.ts"],
+      "@horizon/data-access": ["libs/data-access/src/index.ts"],
+      "@horizon/farm": ["libs/domains/farm/src/index.ts"],
+      "@horizon/foundation": ["libs/foundation/src/index.ts"],
+      "@horizon/ng-components": ["libs/ng-components/src/index.ts"],
+      "@horizon/widgets": ["libs/widgets/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}
